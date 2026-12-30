@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scene 02 – BSNL Net Loss Comparison (₹14,904 Cr vs ₹15,500 Cr)</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 28% 52%, rgba(255, 69, 69, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 76% 24%, rgba(245, 130, 32, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 52% 45%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .title-block {
+      position: absolute;
+      top: 50px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 10;
+    }
+
+    .title-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--loss-red);
+      margin-bottom: 8px;
+    }
+
+    .title-kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--loss-red);
+      box-shadow: 0 0 12px rgba(255, 69, 69, 0.9);
+    }
+
+    .title-main {
+      font-size: 46px;
+      margin-bottom: 4px;
+    }
+
+    .title-sub {
+      font-size: 20px;
+    }
+
+    .unit-pill {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(22, 38, 58, 0.88);
+      border: 1px solid rgba(37, 55, 75, 0.95);
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    .unit-pill strong {
+      font-family: var(--font-en);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Main Workspace Layout */
+    .content-grid {
+      position: absolute;
+      top: 208px;
+      left: 72px;
+      right: 72px;
+      bottom: 96px;
+      display: grid;
+      grid-template-columns: 1086px 1fr;
+      gap: 28px;
+      z-index: 10;
+    }
+
+    /* Left Hero Chart Card */
+    .chart-panel {
+      position: relative;
+      padding: 28px 34px 26px 34px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chart-panel::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 48px;
+      right: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 69, 69, 0.85), rgba(245, 130, 32, 0.85), transparent);
+    }
+
+    .chart-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .chart-panel-title {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--text-primary);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .svg-wrap {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    svg.hero-chart {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Right Context Column */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .insight-card {
+      padding: 22px 26px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .insight-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .insight-card.red::before { background: var(--loss-red); }
+    .insight-card.orange::before { background: var(--bsnl-orange); }
+    .insight-card.green::before { background: var(--gain-green); }
+
+    .insight-kicker {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .insight-big {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .insight-num {
+      font-size: 40px;
+      line-height: 1.05;
+    }
+
+    .insight-pill {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-red {
+      background: rgba(255, 69, 69, 0.16);
+      border: 1px solid rgba(255, 69, 69, 0.5);
+      color: #FF7878;
+    }
+
+    .pill-orange {
+      background: rgba(245, 130, 32, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.5);
+      color: var(--bsnl-yellow);
+    }
+
+    .pill-green {
+      background: rgba(32, 214, 138, 0.14);
+      border: 1px solid rgba(32, 214, 138, 0.48);
+      color: var(--gain-green);
+    }
+
+    .insight-desc {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Trajectory Sparkline Card */
+    .spark-card {
+      flex: 1;
+      padding: 22px 26px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+
+    .spark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .spark-title {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .spark-svg-wrap {
+      width: 100%;
+      height: 175px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+    <div class="vignette"></div>
+
+    <!-- Header -->
+    <div class="title-block" id="title-block" style="opacity: 0;">
+      <div>
+        <div class="title-kicker en-kicker">
+          <span class="dot"></span>
+          FINANCIAL DISTRESS · ANNUAL NET LOSS SURGE
+        </div>
+        <h1 class="hindi-heading title-main">BSNL का बढ़ता वित्तीय घाटा: FY19 बनाम FY20</h1>
+        <p class="hindi-sub title-sub">वित्त वर्ष 2018–19 और 2019–20 में कंपनी के सबसे बड़े वार्षिक शुद्ध घाटे की तुलना</p>
+      </div>
+      <div class="unit-pill" id="unit-pill" style="opacity: 0;">
+        इकाई: <strong>₹ करोड़ (Annual Net Loss)</strong>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+      <!-- Left Hero Comparison Chart -->
+      <div class="doc-card chart-panel" id="chart-panel" style="opacity: 0;">
+        <div class="chart-panel-head">
+          <div class="chart-panel-title">वार्षिक शुद्ध घाटा तुलना (FY 2018–19 vs FY 2019–20)</div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: linear-gradient(180deg, #F58220, #D9483B);"></span>
+              FY 2018–19
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch" style="background: linear-gradient(180deg, #FF5C5C, #D92626);"></span>
+              FY 2019–20 (Peak)
+            </div>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg class="hero-chart" viewBox="0 0 1018 630">
+            <defs>
+              <!-- Bar 1 Gradient: BSNL Orange to Red -->
+              <linearGradient id="grad-bar1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F58220" />
+                <stop offset="42%" stop-color="#EF5A35" />
+                <stop offset="100%" stop-color="#B82B2B" />
+              </linearGradient>
+
+              <!-- Bar 2 Gradient: Peak Crimson Red -->
+              <linearGradient id="grad-bar2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF5959" />
+                <stop offset="45%" stop-color="#FF4545" />
+                <stop offset="100%" stop-color="#9E1A1A" />
+              </linearGradient>
+
+              <!-- Subtle Glow Filter -->
+              <filter id="red-glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="12" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Sparkline area gradient -->
+              <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF4545" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#FF4545" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Plot geometry:
+                 left = 104, right = 970, top = 74, bottom = 534 (height = 460)
+                 Domain: 0 .. 18,000 Cr
+                 y(v) = 534 - (v / 18000) * 460
+            -->
+            <g id="y-grid"></g>
+
+            <!-- FY18 Baseline Reference Line (₹7,993 Cr -> y = 329.73) -->
+            <g id="fy18-ref" opacity="0">
+              <line x1="104" y1="329.7" x2="970" y2="329.7" stroke="#A8B3C2" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55" />
+              <rect x="114" y="297" width="212" height="24" rx="5" fill="#101E30" stroke="#25374B" />
+              <text x="220" y="313" text-anchor="middle" fill="#A8B3C2" font-family="Inter, sans-serif" font-weight="600" font-size="11.5">
+                FY 2017–18 BASELINE: ₹7,993 CR
+              </text>
+            </g>
+
+            <!-- Bar 1: FY 2018-19 (₹14,904 Cr -> targetHeight = 380.88) -->
+            <!-- Centered at x = 425, width = 166 -> x = 342..508 -->
+            <g id="bar1-group">
+              <rect id="bar1-shadow" x="336" y="534" width="178" height="0" rx="8" fill="#F58220" opacity="0.16" filter="url(#red-glow)" />
+              <rect id="bar1-rect" x="342" y="534" width="166" height="0" rx="8" fill="url(#grad-bar1)" />
+              <rect id="bar1-cap" x="342" y="534" width="166" height="5" rx="2" fill="#FDBB30" opacity="0" />
+
+              <!-- Value Readout above Bar 1 -->
+              <g id="bar1-label" opacity="0">
+                <text id="bar1-num" x="425" y="114" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="800" font-size="48">
+                  ₹0
+                </text>
+                <text x="425" y="136" text-anchor="middle" fill="#FDBB30" font-family="Noto Sans Devanagari, sans-serif" font-weight="600" font-size="16">
+                  करोड़ शुद्ध घाटा
+                </text>
+              </g>
+
+              <!-- X-Axis Label 1 -->
+              <text x="425" y="568" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="700" font-size="22">
+                FY 2018–19
+              </text>
+              <text x="425" y="594" text-anchor="middle" fill="#A8B3C2" font-family="Noto Sans Devanagari, sans-serif" font-weight="500" font-size="15">
+                पिछले वर्ष से +86.5% उछाल
+              </text>
+            </g>
+
+            <!-- Bar 2: FY 2019-20 (₹15,500 Cr -> targetHeight = 396.11) -->
+            <!-- Centered at x = 700, width = 166 -> x = 617..783 -->
+            <g id="bar2-group">
+              <rect id="bar2-shadow" x="611" y="534" width="178" height="0" rx="8" fill="#FF4545" opacity="0.22" filter="url(#red-glow)" />
+              <rect id="bar2-rect" x="617" y="534" width="166" height="0" rx="8" fill="url(#grad-bar2)" />
+              <rect id="bar2-cap" x="617" y="534" width="166" height="5" rx="2" fill="#FF8A8A" opacity="0" />
+
+              <!-- Peak Badge -->
+              <g id="peak-badge" opacity="0">
+                <rect x="623" y="28" width="154" height="28" rx="14" fill="rgba(255,69,69,0.22)" stroke="#FF4545" stroke-width="1.2" />
+                <text x="700" y="46" text-anchor="middle" fill="#FF8585" font-family="Inter, sans-serif" font-weight="700" font-size="12" letter-spacing="1.2">
+                  PEAK ANNUAL LOSS
+                </text>
+              </g>
+
+              <!-- Value Readout above Bar 2 -->
+              <g id="bar2-label" opacity="0">
+                <text id="bar2-num" x="700" y="98" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="800" font-size="50">
+                  ₹0
+                </text>
+                <text x="700" y="120" text-anchor="middle" fill="#FF7878" font-family="Noto Sans Devanagari, sans-serif" font-weight="600" font-size="16">
+                  करोड़ शुद्ध घाटा
+                </text>
+              </g>
+
+              <!-- X-Axis Label 2 -->
+              <text x="700" y="568" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="700" font-size="22">
+                FY 2019–20
+              </text>
+              <text x="700" y="594" text-anchor="middle" fill="#A8B3C2" font-family="Noto Sans Devanagari, sans-serif" font-weight="500" font-size="15">
+                अधिकतम वार्षिक नुकसान का शिखर
+              </text>
+            </g>
+
+            <!-- Comparison Threshold & Delta Callout (+₹596 Cr) -->
+            <!-- Bar1 top y = 153.12, Bar2 top y = 137.89 -->
+            <g id="delta-callout" opacity="0">
+              <line id="thresh-line" x1="508" y1="153.1" x2="834" y2="153.1" stroke="#FDBB30" stroke-width="1.8" stroke-dasharray="5 5" />
+              <line x1="783" y1="137.9" x2="834" y2="137.9" stroke="#FF4545" stroke-width="1.8" />
+              <line x1="824" y1="137.9" x2="824" y2="153.1" stroke="#FF4545" stroke-width="2.5" />
+              <rect x="838" y="122" width="142" height="44" rx="8" fill="#16263A" stroke="#FF4545" stroke-width="1.4" />
+              <text x="909" y="142" text-anchor="middle" fill="#FF6B6B" font-family="Inter, sans-serif" font-weight="800" font-size="15">
+                +₹596 Cr
+              </text>
+              <text x="909" y="158" text-anchor="middle" fill="#A8B3C2" font-family="Inter, sans-serif" font-weight="600" font-size="11">
+                +4.0% YoY SURGE
+              </text>
+            </g>
+
+            <!-- X-Axis Baseline -->
+            <line id="x-axis" x1="104" y1="534" x2="970" y2="534" stroke="#36506B" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Analytical Context Cards -->
+      <div class="side-col">
+        <div class="doc-card insight-card red" id="ins-1">
+          <div class="insight-kicker">FY19 से FY20 में अतिरिक्त वृद्धि</div>
+          <div class="insight-big">
+            <span class="num-hero insight-num" style="color: var(--loss-red);" id="delta-counter">+₹0 करोड़</span>
+            <span class="insight-pill pill-red">+4.0%</span>
+          </div>
+          <div class="insight-desc">
+            वित्त वर्ष 2018–19 के ₹14,904 करोड़ के मुकाबले 2019–20 में घाटा ₹596 करोड़ और बढ़कर ₹15,500 करोड़ पर पहुंचा।
+          </div>
+        </div>
+
+        <div class="doc-card insight-card orange" id="ins-2">
+          <div class="insight-kicker">दो वर्षों में घाटे की रफ्तार (FY18 से तुलना)</div>
+          <div class="insight-big">
+            <span class="num-hero insight-num" style="color: var(--bsnl-yellow);">~2× उछाल</span>
+            <span class="insight-pill pill-orange">+93.9%</span>
+          </div>
+          <div class="insight-desc">
+            FY 2017–18 में शुद्ध घाटा ₹7,993 करोड़ था — 4G सेवाओं में देरी और भारी वेतन बोझ से 2 साल में लगभग दोगुना हुआ।
+          </div>
+        </div>
+
+        <div class="doc-card spark-card" id="ins-3">
+          <div>
+            <div class="spark-head">
+              <div class="spark-title">घाटे का संपूर्ण चक्र (FY18–FY25)</div>
+              <span class="insight-pill pill-green">VRS टर्नअराउंड</span>
+            </div>
+            <div class="insight-desc" style="font-size: 13.5px; margin-bottom: 6px;">
+              अक्टूबर 2019 के ₹68,751 Cr पैकेज (78,569 VRS) के बाद FY25 में घाटा घटकर ₹2,247 Cr रहा।
+            </div>
+          </div>
+
+          <div class="spark-svg-wrap">
+            <svg viewBox="0 0 600 175" width="100%" height="100%" style="overflow: visible;">
+              <!-- Sparkline Points (x across 36..564, y from 0..16500 -> y=132..20):
+                   FY18: 7,993  -> (36, 77.7)
+                   FY19: 14,904 -> (124, 30.8)
+                   FY20: 15,500 -> (212, 26.8)
+                   FY21: 7,441  -> (300, 81.5)
+                   FY23: 8,161  -> (388, 76.6)
+                   FY24: 5,371  -> (476, 95.5)
+                   FY25: 2,247  -> (564, 116.7)
+              -->
+              <line x1="20" y1="132" x2="580" y2="132" stroke="#25374B" stroke-width="1.2" />
+              <path id="spark-area" d="M 36 132 L 36 77.7 L 124 30.8 L 212 26.8 L 300 81.5 L 388 76.6 L 476 95.5 L 564 116.7 L 564 132 Z" fill="url(#spark-fill)" opacity="0" />
+              <path id="spark-line" d="M 36 77.7 L 124 30.8 L 212 26.8 L 300 81.5 L 388 76.6 L 476 95.5 L 564 116.7" fill="none" stroke="#F58220" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+              <g id="spark-dots"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="source-footer">
+      <div class="source-text">
+        स्रोत: लोकसभा एवं राज्यसभा में संचार मंत्रालय के लिखित उत्तर · पत्र सूचना कार्यालय (PIB, 27 मई 2025)
+      </div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      clamp01, seg, easeOutCubic, easeOutQuint, easeOutBack,
+      lerp, formatIndianNumber, applyReveal
+    } from '../components/easing.js';
+
+    // Build Y-axis Gridlines (0 to 18,000 Cr)
+    const yGrid = document.getElementById('y-grid');
+    const plotLeft = 104, plotRight = 970, plotBottom = 534, plotHeight = 460;
+    const maxVal = 18000;
+    const yTicks = [0, 3000, 6000, 9000, 12000, 15000, 18000];
+    const gridLines = [];
+
+    yTicks.forEach((v) => {
+      const y = plotBottom - (v / maxVal) * plotHeight;
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', plotLeft);
+      line.setAttribute('y1', y.toFixed(1));
+      line.setAttribute('x2', plotRight);
+      line.setAttribute('y2', y.toFixed(1));
+      line.setAttribute('stroke', '#354E6B');
+      line.setAttribute('stroke-width', v === 0 ? '0' : '1.2');
+      line.setAttribute('stroke-dasharray', '4 6');
+      yGrid.appendChild(line);
+      gridLines.push(line);
+
+      const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      txt.setAttribute('x', plotLeft - 14);
+      txt.setAttribute('y', (y + 5).toFixed(1));
+      txt.setAttribute('text-anchor', 'end');
+      txt.setAttribute('fill', '#C2CDD9');
+      txt.setAttribute('font-family', 'Inter, sans-serif');
+      txt.setAttribute('font-weight', '600');
+      txt.setAttribute('font-size', '14');
+      txt.textContent = v === 0 ? '₹0' : `₹${v.toLocaleString('en-IN')}`;
+      yGrid.appendChild(txt);
+    });
+
+    // Build Sparkline Dots & Labels
+    const sparkData = [
+      { label: 'FY18', val: '7,993',  x: 36,  y: 77.7,  color: '#A8B3C2', dy: -12 },
+      { label: 'FY19', val: '14,904', x: 124, y: 30.8,  color: '#F58220', dy: -12 },
+      { label: 'FY20', val: '15,500', x: 212, y: 26.8,  color: '#FF4545', dy: -12 },
+      { label: 'FY21', val: '7,441',  x: 300, y: 81.5,  color: '#FDBB30', dy: -12 },
+      { label: 'FY23', val: '8,161',  x: 388, y: 76.6,  color: '#FDBB30', dy: -12 },
+      { label: 'FY24', val: '5,371',  x: 476, y: 95.5,  color: '#20D68A', dy: -12 },
+      { label: 'FY25', val: '2,247',  x: 564, y: 116.7, color: '#20D68A', dy: -12 },
+    ];
+    const sparkDotsG = document.getElementById('spark-dots');
+    const sparkDotNodes = sparkData.map((d) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('opacity', '0');
+
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', d.x);
+      c.setAttribute('cy', d.y);
+      c.setAttribute('r', d.label === 'FY20' || d.label === 'FY19' ? '5.5' : '4.5');
+      c.setAttribute('fill', d.color);
+      c.setAttribute('stroke', '#07111F');
+      c.setAttribute('stroke-width', '2');
+      g.appendChild(c);
+
+      const vt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      vt.setAttribute('x', d.x);
+      vt.setAttribute('y', d.y + d.dy);
+      vt.setAttribute('text-anchor', 'middle');
+      vt.setAttribute('fill', d.color);
+      vt.setAttribute('font-family', 'Inter, sans-serif');
+      vt.setAttribute('font-weight', '700');
+      vt.setAttribute('font-size', '11.5');
+      vt.textContent = d.val;
+      g.appendChild(vt);
+
+      const lt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      lt.setAttribute('x', d.x);
+      lt.setAttribute('y', '154');
+      lt.setAttribute('text-anchor', 'middle');
+      lt.setAttribute('fill', '#A8B3C2');
+      lt.setAttribute('font-family', 'Inter, sans-serif');
+      lt.setAttribute('font-weight', '600');
+      lt.setAttribute('font-size', '12');
+      lt.textContent = d.label;
+      g.appendChild(lt);
+
+      sparkDotsG.appendChild(g);
+      return g;
+    });
+
+    const sparkLine = document.getElementById('spark-line');
+    const sparkLen = sparkLine.getTotalLength();
+    sparkLine.style.strokeDasharray = sparkLen;
+    sparkLine.style.strokeDashoffset = sparkLen;
+
+    // Elements for animation
+    const titleBlock = document.getElementById('title-block');
+    const unitPill = document.getElementById('unit-pill');
+    const chartPanel = document.getElementById('chart-panel');
+    const fy18Ref = document.getElementById('fy18-ref');
+
+    const bar1Rect = document.getElementById('bar1-rect');
+    const bar1Shadow = document.getElementById('bar1-shadow');
+    const bar1Cap = document.getElementById('bar1-cap');
+    const bar1Label = document.getElementById('bar1-label');
+    const bar1Num = document.getElementById('bar1-num');
+
+    const bar2Rect = document.getElementById('bar2-rect');
+    const bar2Shadow = document.getElementById('bar2-shadow');
+    const bar2Cap = document.getElementById('bar2-cap');
+    const bar2Label = document.getElementById('bar2-label');
+    const bar2Num = document.getElementById('bar2-num');
+    const peakBadge = document.getElementById('peak-badge');
+
+    const deltaCallout = document.getElementById('delta-callout');
+    const ins1 = document.getElementById('ins-1');
+    const ins2 = document.getElementById('ins-2');
+    const ins3 = document.getElementById('ins-3');
+    const deltaCounter = document.getElementById('delta-counter');
+    const sparkArea = document.getElementById('spark-area');
+
+    const targetH1 = (14904 / maxVal) * plotHeight; // 380.88px
+    const targetH2 = (15500 / maxVal) * plotHeight; // 396.11px
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      // Act I (0.0s - 2.4s): Title & Chart Frame Reveal
+      applyReveal(titleBlock, seg(t, 0.15, 0.95), 18);
+      applyReveal(unitPill, seg(t, 0.45, 1.15), 12);
+      applyReveal(chartPanel, seg(t, 0.55, 1.45), 22);
+
+      // FY18 Baseline Marker
+      const fy18P = easeOutCubic(seg(t, 1.2, 2.0));
+      fy18Ref.setAttribute('opacity', fy18P.toFixed(3));
+
+      // Act II (1.8s - 5.2s): Hero Bar 1 (₹14,904 Cr) & Bar 2 (₹15,500 Cr) Growth
+      const b1P = easeOutQuint(seg(t, 1.8, 3.6));
+      const h1 = targetH1 * b1P;
+      const y1 = plotBottom - h1;
+      bar1Rect.setAttribute('y', y1.toFixed(2));
+      bar1Rect.setAttribute('height', h1.toFixed(2));
+      bar1Shadow.setAttribute('y', y1.toFixed(2));
+      bar1Shadow.setAttribute('height', h1.toFixed(2));
+      bar1Cap.setAttribute('y', y1.toFixed(2));
+      bar1Cap.setAttribute('opacity', clamp01(b1P * 4).toFixed(2));
+
+      bar1Label.setAttribute('opacity', clamp01(seg(t, 1.9, 2.4)).toFixed(3));
+      bar1Num.textContent = `₹${formatIndianNumber(lerp(0, 14904, b1P))}`;
+
+      // Bar 2 with dramatic push to 15,500 Cr
+      const b2P = easeOutQuint(seg(t, 2.9, 4.8));
+      const h2 = targetH2 * b2P;
+      const y2 = plotBottom - h2;
+      bar2Rect.setAttribute('y', y2.toFixed(2));
+      bar2Rect.setAttribute('height', h2.toFixed(2));
+      bar2Shadow.setAttribute('y', y2.toFixed(2));
+      bar2Shadow.setAttribute('height', h2.toFixed(2));
+      bar2Cap.setAttribute('y', y2.toFixed(2));
+      bar2Cap.setAttribute('opacity', clamp01(b2P * 4).toFixed(2));
+
+      bar2Label.setAttribute('opacity', clamp01(seg(t, 3.0, 3.5)).toFixed(3));
+      bar2Num.textContent = `₹${formatIndianNumber(lerp(0, 15500, b2P))}`;
+
+      // Peak Badge impact pop at 4.5s
+      const badgeP = easeOutBack(seg(t, 4.4, 5.05), 1.3);
+      peakBadge.setAttribute('opacity', clamp01(seg(t, 4.4, 4.75)).toFixed(3));
+      peakBadge.setAttribute('transform', `translate(700 42) scale(${lerp(0.85, 1.0, badgeP).toFixed(3)}) translate(-700 -42)`);
+
+      // Comparison Threshold & +₹596 Cr Delta Callout (4.9s - 5.7s)
+      const dcP = easeOutCubic(seg(t, 4.9, 5.7));
+      deltaCallout.setAttribute('opacity', dcP.toFixed(3));
+
+      // Act III (5.2s - 9.2s): Right Analytical Context Cards & Multi-Year Sparkline
+      applyReveal(ins1, seg(t, 5.2, 6.0), 20);
+      const dCountP = easeOutQuint(seg(t, 5.4, 6.8));
+      deltaCounter.textContent = `+₹${formatIndianNumber(lerp(0, 596, dCountP))} करोड़`;
+
+      applyReveal(ins2, seg(t, 6.0, 6.8), 20);
+      applyReveal(ins3, seg(t, 6.8, 7.6), 20);
+
+      // Sparkline drawing (7.3s - 9.1s)
+      const spP = easeOutCubic(seg(t, 7.3, 9.0));
+      sparkLine.style.strokeDashoffset = (sparkLen * (1 - spP)).toFixed(2);
+      sparkArea.setAttribute('opacity', (spP * 0.9).toFixed(3));
+
+      sparkDotNodes.forEach((node, idx) => {
+        const threshold = idx / (sparkDotNodes.length - 1);
+        const dotP = clamp01((spP - threshold * 0.82) / 0.18);
+        node.setAttribute('opacity', easeOutCubic(dotP).toFixed(3));
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

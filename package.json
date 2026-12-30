@@ -1,0 +1,22 @@
+{
+  "name": "explainer-video",
+  "version": "1.0.0",
+  "description": "My explainer video project",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sahilshaswat/explainer-video.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sahilshaswat/explainer-video/issues"
+  },
+  "homepage": "https://github.com/sahilshaswat/explainer-video#readme",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

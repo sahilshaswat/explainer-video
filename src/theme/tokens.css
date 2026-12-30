@@ -1,0 +1,166 @@
+/* BSNL Documentary – Master Visual Design System Tokens
+ * Project: BSNL – The Fall of a Telecom Giant (Trending Gyan11)
+ */
+
+@import url('../../assets/fonts/fonts.css');
+
+:root {
+  /* 2. Master Colour Palette */
+  --bg-primary: #07111F;      /* Midnight Navy */
+  --bg-secondary: #101E30;    /* Deep Blue */
+  --bg-card: #16263A;         /* Slate Navy */
+  --bsnl-orange: #F58220;     /* BSNL Primary */
+  --bsnl-yellow: #FDBB30;     /* BSNL Secondary */
+  --jio-blue: #0066CC;        /* Jio Primary */
+  --jio-cyan: #00D4FF;        /* Jio Secondary */
+  --loss-red: #FF4545;        /* Negative / Loss */
+  --gain-green: #20D68A;      /* Positive / Improvement */
+  --text-primary: #F5F7FA;    /* Off White */
+  --text-secondary: #A8B3C2;  /* Cool Grey */
+  --grid-muted: #25374B;      /* Divider / Grid */
+
+  /* 3. Typography System */
+  --font-hindi-heading: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+  --font-hindi-body: 'Noto Sans Devanagari', 'Mukta', sans-serif;
+  --font-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-en);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: radial-gradient(circle at 56% 42%, #192E49 0%, #101E30 52%, #07111F 100%);
+}
+
+/* Subtle documentary technical grid overlay */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(64, 96, 130, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(64, 96, 130, 0.24) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 50%, black 42%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Subtle cinematic vignette (kept light so edges never look crushed) */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 68%, rgba(5, 12, 22, 0.34) 100%);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Reusable Typography Classes */
+.hindi-heading {
+  font-family: var(--font-hindi-heading);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.18;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+
+.hindi-sub {
+  font-family: var(--font-hindi-body);
+  font-weight: 500;
+  color: #C2CDD9;
+  line-height: 1.45;
+}
+
+.en-kicker {
+  font-family: var(--font-en);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 15px;
+}
+
+.num-hero {
+  font-family: var(--font-en);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.label-small {
+  font-family: var(--font-en);
+  font-weight: 500;
+  color: #B8C4D2;
+}
+
+/* Reusable Glassmorphic Slate Data Card */
+.doc-card {
+  background: linear-gradient(145deg, rgba(28, 49, 74, 0.92) 0%, rgba(18, 34, 54, 0.88) 100%);
+  border: 1px solid rgba(72, 104, 138, 0.65);
+  border-radius: 14px;
+  box-shadow:
+    0 18px 42px rgba(3, 8, 16, 0.48),
+    inset 0 1px 0 rgba(245, 247, 250, 0.11);
+  backdrop-filter: blur(10px);
+}
+
+/* Documentary Chrome Footer */
+.source-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 72px 32px 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to top, rgba(7, 17, 31, 0.92) 45%, rgba(7, 17, 31, 0.0) 100%);
+  z-index: 25;
+}
+
+.source-footer::before {
+  content: "";
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 16px;
+  height: 1px;
+  background: rgba(37, 55, 75, 0.72);
+}
+
+.source-footer .source-text {
+  font-family: var(--font-hindi-body);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.source-footer .brand-tag {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.source-footer .brand-tag span {
+  color: var(--bsnl-orange);
+}
