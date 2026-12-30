@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 13 – Employee Expense Visualization</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 52%, rgba(255, 69, 69, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 50px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .center-bld {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: 240px;
+      height: 240px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(28, 49, 74, 0.96), rgba(16, 30, 48, 0.94));
+      border: 1.5px solid rgba(245, 130, 32, 0.65);
+      box-shadow: 0 26px 54px rgba(0, 0, 0, 0.62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .flow-card {
+      position: absolute;
+      width: 390px;
+      padding: 22px 26px;
+      border-color: rgba(255, 69, 69, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .flow-ico {
+      width: 60px;
+      height: 60px;
+      border-radius: 13px;
+      background: rgba(255, 69, 69, 0.16);
+      border: 1px solid rgba(255, 69, 69, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--text-primary);
+    }
+
+    .flow-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: #FF8A8A;
+      margin-top: 2px;
+    }
+
+    .flow-meter {
+      margin-top: 10px;
+      height: 6px;
+      width: 240px;
+      border-radius: 99px;
+      background: rgba(7, 17, 31, 0.85);
+      overflow: hidden;
+    }
+
+    .flow-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F58220, #FF4545);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--loss-red); margin-bottom: 8px;">
+        COST STRUCTURE PRESSURE · OPERATING OUTFLOWS
+      </div>
+      <h1 class="hindi-heading" style="font-size: 48px;">भारी कर्मचारी खर्च</h1>
+    </div>
+
+    <svg viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px;">
+      <defs>
+        <filter id="red-p" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="b" />
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path id="fp1" d="M 960 572 C 740 572, 650 355, 530 355" fill="none" stroke="#FF4545" stroke-width="2.6" stroke-dasharray="6 6" opacity="0" />
+      <path id="fp2" d="M 960 572 C 1180 572, 1270 355, 1390 355" fill="none" stroke="#F58220" stroke-width="2.6" stroke-dasharray="6 6" opacity="0" />
+      <path id="fp3" d="M 960 692 L 960 770" fill="none" stroke="#FF4545" stroke-width="2.6" stroke-dasharray="6 6" opacity="0" />
+      <g id="money-dots"></g>
+    </svg>
+
+    <!-- Center Corporate Building -->
+    <div class="center-bld" id="center-bld">
+      <svg width="92" height="92" viewBox="0 0 64 64" fill="none">
+        <rect x="14" y="10" width="36" height="44" rx="4" fill="#182C44" stroke="#F58220" stroke-width="2.5"/>
+        <rect x="22" y="18" width="8" height="8" rx="1.5" fill="#FDBB30" opacity="0.8"/>
+        <rect x="34" y="18" width="8" height="8" rx="1.5" fill="#FDBB30" opacity="0.8"/>
+        <rect x="22" y="30" width="8" height="8" rx="1.5" fill="#F58220" opacity="0.8"/>
+        <rect x="34" y="30" width="8" height="8" rx="1.5" fill="#F58220" opacity="0.8"/>
+        <rect x="27" y="43" width="10" height="11" rx="1.5" fill="#07111F" stroke="#F58220" stroke-width="1.8"/>
+      </svg>
+      <div style="font-family: Inter, sans-serif; font-weight: 800; font-size: 20px; color: #F5F7FA;">BSNL HQ</div>
+      <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-size: 14px; color: #FDBB30;">संसाधन व लागत प्रवाह</div>
+    </div>
+
+    <!-- 3 Expense Destinations (No unsupported monetary values) -->
+    <div class="doc-card flow-card" id="fc1" style="left: 140px; top: 295px;">
+      <div class="flow-ico" id="fi1"></div>
+      <div>
+        <div class="flow-title">Employee Salaries</div>
+        <div class="flow-hi">वेतन और पेंशन देनदारियां</div>
+        <div class="flow-meter"><div class="flow-bar" id="fb1"></div></div>
+      </div>
+    </div>
+
+    <div class="doc-card flow-card" id="fc2" style="right: 140px; top: 295px;">
+      <div class="flow-ico" id="fi2"></div>
+      <div>
+        <div class="flow-title">Operating Expenses</div>
+        <div class="flow-hi">दैनिक नेटवर्क संचालन खर्च</div>
+        <div class="flow-meter"><div class="flow-bar" id="fb2"></div></div>
+      </div>
+    </div>
+
+    <div class="doc-card flow-card" id="fc3" style="left: 765px; top: 770px;">
+      <div class="flow-ico">
+        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+          <rect x="10" y="8" width="28" height="32" rx="4" stroke="#FF4545" stroke-width="2.5"/>
+          <path d="M17 18H31M17 25H31M17 32H25" stroke="#FF8A8A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flow-title">Administrative Costs</div>
+        <div class="flow-hi">प्रशासनिक व रखरखाव लागत</div>
+        <div class="flow-meter"><div class="flow-bar" id="fb3"></div></div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">प्रतीकात्मक लागत संरचना — निवेश के मुकाबले बढ़ता संचालन खर्च</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('fi1').innerHTML = ICONS.users('#FF4545', 32);
+    document.getElementById('fi2').innerHTML = ICONS.tower('#F58220', 32);
+
+    const headerWrap = document.getElementById('header-wrap');
+    const centerBld = document.getElementById('center-bld');
+    const flows = [
+      { card: document.getElementById('fc1'), path: document.getElementById('fp1'), bar: document.getElementById('fb1'), pct: 86, start: 1.5 },
+      { card: document.getElementById('fc2'), path: document.getElementById('fp2'), bar: document.getElementById('fb2'), pct: 74, start: 2.5 },
+      { card: document.getElementById('fc3'), path: document.getElementById('fp3'), bar: document.getElementById('fb3'), pct: 64, start: 3.5 },
+    ];
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const dotsG = document.getElementById('money-dots');
+    const packets = [];
+    flows.forEach((f, idx) => {
+      const totalLen = f.path.getTotalLength();
+      for (let k = 0; k < 3; k++) {
+        const g = document.createElementNS(ns, 'g');
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('r', '10');
+        c.setAttribute('fill', idx === 1 ? '#F58220' : '#FF4545');
+        c.setAttribute('filter', 'url(#red-p)');
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('dy', '4.5');
+        txt.setAttribute('fill', '#F5F7FA');
+        txt.setAttribute('font-family', 'Inter, sans-serif');
+        txt.setAttribute('font-weight', '800');
+        txt.setAttribute('font-size', '12');
+        txt.textContent = '₹';
+        g.appendChild(c);
+        g.appendChild(txt);
+        g.setAttribute('opacity', '0');
+        dotsG.appendChild(g);
+        packets.push({ g, path: f.path, len: totalLen, offset: k / 3, start: f.start });
+      }
+    });
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+
+      const bp = easeOutBack(seg(t, 0.5, 1.3), 1.1);
+      centerBld.style.opacity = Math.min(1, seg(t, 0.5, 0.95)).toFixed(3);
+      centerBld.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.0, bp).toFixed(4)})`;
+
+      flows.forEach((f) => {
+        f.path.style.opacity = easeOutCubic(seg(t, f.start, f.start + 0.5)).toFixed(3);
+        applyReveal(f.card, seg(t, f.start + 0.25, f.start + 1.0), 18);
+        const mp = easeOutCubic(seg(t, f.start + 0.8, f.start + 2.2));
+        f.bar.style.width = `${(mp * f.pct).toFixed(1)}%`;
+      });
+
+      packets.forEach((p) => {
+        const active = easeOutCubic(seg(t, p.start + 0.2, p.start + 0.8));
+        const u = ((t - p.start) * 0.52 + p.offset) % 1.0;
+        const pt = p.path.getPointAtLength(Math.max(0, u) * p.len);
+        p.g.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+        p.g.setAttribute('opacity', (active * Math.sin(Math.PI * Math.max(0, u))).toFixed(3));
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

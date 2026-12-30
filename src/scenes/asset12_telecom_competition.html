@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 12 – Telecom Competition</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 65% 48%, rgba(0, 102, 204, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 30% 48%, rgba(245, 130, 32, 0.10) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 50px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 15;
+    }
+
+    .legend-box {
+      display: flex;
+      gap: 22px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: rgba(22, 38, 58, 0.90);
+      border: 1px solid rgba(72, 104, 138, 0.55);
+      opacity: 0;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .cols-grid {
+      position: absolute;
+      left: 84px;
+      right: 84px;
+      top: 215px;
+      bottom: 105px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      z-index: 12;
+    }
+
+    .cat-card {
+      padding: 28px 28px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(72, 104, 138, 0.45);
+    }
+
+    .cat-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(0, 102, 204, 0.22);
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text-primary);
+    }
+
+    .cat-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: #C2CDD9;
+    }
+
+    .bars-area {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 26px 12px 12px 12px;
+    }
+
+    .col-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 130px;
+    }
+
+    .arrow-up {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 24px;
+      opacity: 0;
+    }
+
+    .block-stack {
+      width: 92px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+    }
+
+    .infra-blk {
+      height: 32px;
+      border-radius: 6px;
+      opacity: 0;
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+
+    .blk-bsnl {
+      background: linear-gradient(90deg, #F58220, #FDBB30);
+      box-shadow: 0 4px 14px rgba(245, 130, 32, 0.32);
+    }
+
+    .blk-comp {
+      background: linear-gradient(90deg, #1E5494, #4D8FD6);
+      box-shadow: 0 4px 14px rgba(0, 102, 204, 0.32);
+    }
+
+    .col-lbl {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div>
+        <div class="en-kicker" style="color: var(--jio-cyan); margin-bottom: 8px;">
+          COMPETITIVE LANDSCAPE · INFRASTRUCTURE INVESTMENT
+        </div>
+        <h1 class="hindi-heading" style="font-size: 46px;">टेलीकॉम बाज़ार में निवेश की प्रतिस्पर्धा</h1>
+      </div>
+      <div class="legend-box" id="legend-box">
+        <div class="leg-item"><span style="width: 14px; height: 14px; border-radius: 3px; background: #F58220;"></span>BSNL</div>
+        <div class="leg-item"><span style="width: 14px; height: 14px; border-radius: 3px; background: #4D8FD6;"></span>Private Competitors</div>
+      </div>
+    </div>
+
+    <div class="cols-grid">
+      <!-- Category 1: Network Towers -->
+      <div class="doc-card cat-card" id="cat1">
+        <div class="cat-head">
+          <div class="cat-ico" id="ico1"></div>
+          <div>
+            <div class="cat-title">Network Towers</div>
+            <div class="cat-hi">नेटवर्क टावर विस्तार</div>
+          </div>
+        </div>
+        <div class="bars-area">
+          <div class="col-wrap">
+            <div class="arrow-up" id="a1-b" style="color: var(--bsnl-orange);">▲</div>
+            <div class="block-stack" id="s1-b"></div>
+            <div class="col-lbl" style="color: var(--bsnl-yellow);">BSNL</div>
+          </div>
+          <div class="col-wrap">
+            <div class="arrow-up" id="a1-c" style="color: var(--jio-cyan);">▲▲</div>
+            <div class="block-stack" id="s1-c"></div>
+            <div class="col-lbl" style="color: #82B8F8;">Competitors</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Technology -->
+      <div class="doc-card cat-card" id="cat2">
+        <div class="cat-head">
+          <div class="cat-ico" id="ico2"></div>
+          <div>
+            <div class="cat-title">Technology</div>
+            <div class="cat-hi">आधुनिक 4G तकनीक</div>
+          </div>
+        </div>
+        <div class="bars-area">
+          <div class="col-wrap">
+            <div class="arrow-up" id="a2-b" style="color: var(--bsnl-orange);">▲</div>
+            <div class="block-stack" id="s2-b"></div>
+            <div class="col-lbl" style="color: var(--bsnl-yellow);">BSNL</div>
+          </div>
+          <div class="col-wrap">
+            <div class="arrow-up" id="a2-c" style="color: var(--jio-cyan);">▲▲</div>
+            <div class="block-stack" id="s2-c"></div>
+            <div class="col-lbl" style="color: #82B8F8;">Competitors</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 3: Internet Infrastructure -->
+      <div class="doc-card cat-card" id="cat3">
+        <div class="cat-head">
+          <div class="cat-ico" id="ico3"></div>
+          <div>
+            <div class="cat-title">Internet Infra</div>
+            <div class="cat-hi">डेटा और फाइबर नेटवर्क</div>
+          </div>
+        </div>
+        <div class="bars-area">
+          <div class="col-wrap">
+            <div class="arrow-up" id="a3-b" style="color: var(--bsnl-orange);">▲</div>
+            <div class="block-stack" id="s3-b"></div>
+            <div class="col-lbl" style="color: var(--bsnl-yellow);">BSNL</div>
+          </div>
+          <div class="col-wrap">
+            <div class="arrow-up" id="a3-c" style="color: var(--jio-cyan);">▲▲</div>
+            <div class="block-stack" id="s3-c"></div>
+            <div class="col-lbl" style="color: #82B8F8;">Competitors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">प्रतीकात्मक तुलना — प्रतिस्पर्धी कंपनियों में तेज़ पूंजी निवेश</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('ico1').innerHTML = ICONS.tower('#00D4FF', 30);
+    document.getElementById('ico2').innerHTML = ICONS.data('#00D4FF', 30);
+    document.getElementById('ico3').innerHTML = ICONS.network('#00D4FF', 30);
+
+    function buildBlocks(containerId, count, cls) {
+      const el = document.getElementById(containerId);
+      return Array.from({ length: count }, () => {
+        const d = document.createElement('div');
+        d.className = `infra-blk ${cls}`;
+        el.appendChild(d);
+        return d;
+      });
+    }
+
+    const stacks = [
+      { card: document.getElementById('cat1'), bsnl: buildBlocks('s1-b', 3, 'blk-bsnl'), comp: buildBlocks('s1-c', 7, 'blk-comp'), ab: document.getElementById('a1-b'), ac: document.getElementById('a1-c'), start: 1.1 },
+      { card: document.getElementById('cat2'), bsnl: buildBlocks('s2-b', 2, 'blk-bsnl'), comp: buildBlocks('s2-c', 7, 'blk-comp'), ab: document.getElementById('a2-b'), ac: document.getElementById('a2-c'), start: 2.2 },
+      { card: document.getElementById('cat3'), bsnl: buildBlocks('s3-b', 3, 'blk-bsnl'), comp: buildBlocks('s3-c', 8, 'blk-comp'), ab: document.getElementById('a3-b'), ac: document.getElementById('a3-c'), start: 3.3 },
+    ];
+
+    const headerWrap = document.getElementById('header-wrap');
+    const legendBox = document.getElementById('legend-box');
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+      applyReveal(legendBox, seg(t, 0.5, 1.2), 10);
+
+      stacks.forEach((st) => {
+        applyReveal(st.card, seg(t, st.start, st.start + 0.7), 20);
+
+        st.bsnl.forEach((blk, i) => {
+          const p = easeOutCubic(seg(t, st.start + 0.5 + i * 0.28, st.start + 0.9 + i * 0.28));
+          blk.style.opacity = p.toFixed(3);
+          blk.style.transform = `scaleY(${p.toFixed(3)})`;
+        });
+        st.comp.forEach((blk, i) => {
+          const p = easeOutCubic(seg(t, st.start + 0.55 + i * 0.22, st.start + 0.95 + i * 0.22));
+          blk.style.opacity = p.toFixed(3);
+          blk.style.transform = `scaleY(${p.toFixed(3)})`;
+        });
+
+        const apB = easeOutCubic(seg(t, st.start + 1.4, st.start + 2.0));
+        const apC = easeOutCubic(seg(t, st.start + 2.0, st.start + 2.7));
+        st.ab.style.opacity = apB.toFixed(3);
+        st.ab.style.transform = `translateY(${lerp(10, -4, apB).toFixed(1)}px)`;
+        st.ac.style.opacity = apC.toFixed(3);
+        st.ac.style.transform = `translateY(${lerp(12, -6, apC).toFixed(1)}px)`;
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

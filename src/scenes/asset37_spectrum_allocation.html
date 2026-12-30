@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 64px 110px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-block {
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .hero-amount {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 118px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    text-shadow: 0 6px 34px rgba(0, 212, 255, 0.25);
+    margin: 12px 0 10px;
+  }
+
+  .hero-amount span {
+    color: var(--bsnl-orange);
+    font-size: 62px;
+    letter-spacing: 0.08em;
+    margin-left: 16px;
+  }
+
+  .hero-sub {
+    font-family: var(--font-hi-sub);
+    font-weight: 500;
+    font-size: 38px;
+    color: #B9EEFF;
+  }
+
+  .wave-card {
+    width: 1580px;
+    height: 500px;
+    padding: 20px;
+    background: linear-gradient(160deg, rgba(24, 43, 66, 0.94) 0%, rgba(14, 27, 44, 0.98) 100%);
+    border: 1.5px solid rgba(0, 212, 255, 0.35);
+    position: relative;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="hero-block" id="heroBlock">
+      <div class="en-kicker" style="color: #00D4FF;">GOVERNMENT SPECTRUM SUPPORT • 2023</div>
+      <div class="hero-amount" id="amountText">₹0<span>CRORE</span></div>
+      <div class="hero-sub">2023 – 4G और 5G Spectrum Allocation</div>
+    </div>
+
+    <div class="doc-card wave-card" id="waveCard">
+      <svg viewBox="0 0 1540 460" width="100%" height="100%">
+        <defs>
+          <filter id="specGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1540" height="460">
+            <feGaussianBlur stdDeviation="4.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Spectrum Source Badge on Left -->
+        <g id="sourceHub" opacity="0">
+          <rect x="65" y="135" width="240" height="190" rx="22" fill="#13263E" stroke="#F58220" stroke-width="2.5"/>
+          <text x="185" y="210" text-anchor="middle" font-family="Inter" font-weight="800" font-size="26" fill="#FDBB30">4G & 5G</text>
+          <text x="185" y="244" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#F5F7FA">SPECTRUM BANDS</text>
+          <text x="185" y="276" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="#A8B3C2">ALLOTTED CAPACITY</text>
+        </g>
+
+        <!-- Traveling Spectrum Frequency Waves toward Telecom Tower -->
+        <path id="w1" fill="none" stroke="#F58220" stroke-width="4" filter="url(#specGlow)" opacity="0" />
+        <path id="w2" fill="none" stroke="#00D4FF" stroke-width="4.5" filter="url(#specGlow)" opacity="0" />
+        <path id="w3" fill="none" stroke="#FDBB30" stroke-width="3.5" opacity="0" />
+
+        <!-- Right Upright Telecom Tower -->
+        <g id="towerGroup" opacity="0">
+          <ellipse cx="1335" cy="405" rx="95" ry="20" fill="rgba(0, 212, 255, 0.16)" />
+          <polygon points="1275,395 1335,62 1395,395" fill="none" stroke="#DCE7F5" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="1290" y1="315" x2="1380" y2="315" stroke="#8FA8C6" stroke-width="2.5"/>
+          <line x1="1302" y1="245" x2="1368" y2="245" stroke="#8FA8C6" stroke-width="2.5"/>
+          <line x1="1314" y1="175" x2="1356" y2="175" stroke="#8FA8C6" stroke-width="2.5"/>
+          <line x1="1282" y1="382" x2="1374" y2="315" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="1388" y1="382" x2="1296" y2="315" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="1295" y1="310" x2="1364" y2="245" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="1375" y1="310" x2="1306" y2="245" stroke="#6E8BAE" stroke-width="2"/>
+          <circle id="towerTip" cx="1335" cy="56" r="10" fill="#00D4FF" filter="url(#specGlow)"/>
+          <path id="arc1" d="M 1304 42 a 38 38 0 0 1 62 0" fill="none" stroke="#00D4FF" stroke-width="3" stroke-linecap="round"/>
+          <path id="arc2" d="M 1282 24 a 64 64 0 0 1 106 0" fill="none" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <text x="1335" y="438" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#F5F7FA">BSNL 4G / 5G READY TOWER</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="source-footer" id="footerNote">Spectrum Allocation 2023 • High-Bandwidth Carrier Access For BSNL</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutQuint, lerp, formatIndianNumber, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 10.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const heroBlock = document.getElementById('heroBlock');
+  const amountText = document.getElementById('amountText');
+  const waveCard = document.getElementById('waveCard');
+  const sourceHub = document.getElementById('sourceHub');
+  const towerGroup = document.getElementById('towerGroup');
+  const w1 = document.getElementById('w1');
+  const w2 = document.getElementById('w2');
+  const w3 = document.getElementById('w3');
+  const footerNote = document.getElementById('footerNote');
+
+  function makeWavePath(yBase, amp, cycles, phase, progress) {
+    const xStart = 320;
+    const xEnd = lerp(320, 1260, progress);
+    let d = '';
+    const steps = 80;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const x = lerp(xStart, xEnd, u);
+      const y = yBase + Math.sin(u * cycles * Math.PI * 2 - phase) * amp;
+      d += (i === 0 ? 'M ' : ' L ') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 9.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(heroBlock, seg(t, 0.15, 1.0), 22);
+    applyReveal(waveCard, seg(t, 0.5, 1.4), 24);
+
+    const cnt = easeOutQuint(seg(t, 0.6, 4.2));
+    amountText.innerHTML = `₹${formatIndianNumber(Math.round(cnt * 89000))}<span>CRORE</span>`;
+
+    sourceHub.setAttribute('opacity', seg(t, 1.1, 1.9).toFixed(3));
+    towerGroup.setAttribute('opacity', seg(t, 1.3, 2.2).toFixed(3));
+
+    const wp = easeOutCubic(seg(t, 2.0, 5.4));
+    if (wp > 0) {
+      w1.setAttribute('opacity', seg(t, 2.0, 2.6).toFixed(3));
+      w2.setAttribute('opacity', seg(t, 2.2, 2.8).toFixed(3));
+      w3.setAttribute('opacity', seg(t, 2.4, 3.0).toFixed(3));
+      w1.setAttribute('d', makeWavePath(165, 22, 3.2, t * 4.2, wp));
+      w2.setAttribute('d', makeWavePath(230, 26, 5.5, t * 5.8, wp));
+      w3.setAttribute('d', makeWavePath(295, 18, 8.0, t * 7.2, wp));
+    }
+
+    footerNote.style.opacity = seg(t, 1.0, 1.8).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 09 – Government Company Strength</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(245, 130, 32, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 46px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .iso-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .center-hub {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 14;
+      opacity: 0;
+    }
+
+    .iso-block {
+      position: absolute;
+      width: 340px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(28, 49, 74, 0.94), rgba(16, 30, 48, 0.92));
+      border: 1.5px solid rgba(245, 130, 32, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.58), 0 7px 0 rgba(245, 130, 32, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      z-index: 12;
+    }
+
+    .iso-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: rgba(245, 130, 32, 0.18);
+      border: 1px solid rgba(245, 130, 32, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .iso-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .iso-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--bsnl-yellow);
+      margin-top: 2px;
+    }
+
+    .bottom-quote {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      bottom: 92px;
+      text-align: center;
+      z-index: 18;
+      opacity: 0;
+    }
+
+    .quote-pill {
+      display: inline-block;
+      padding: 16px 38px;
+      border-radius: 14px;
+      background: rgba(16, 30, 48, 0.94);
+      border: 1.5px solid rgba(255, 69, 69, 0.65);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--bsnl-orange); margin-bottom: 6px;">
+        PUBLIC SECTOR BACKBONE · STRUCTURAL OVERVIEW
+      </div>
+      <h1 class="hindi-heading" style="font-size: 44px;">सरकारी कंपनी की ताकत और विशाल ढांचा</h1>
+    </div>
+
+    <div class="iso-stage">
+      <!-- Connecting lines transforming into complex network grid -->
+      <svg viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px;">
+        <g id="primary-lines" stroke="#F58220" stroke-width="2.6">
+          <line id="pl1" x1="960" y1="540" x2="540" y2="335" />
+          <line id="pl2" x1="960" y1="540" x2="1380" y2="335" />
+          <line id="pl3" x1="960" y1="540" x2="540" y2="710" />
+          <line id="pl4" x1="960" y1="540" x2="1380" y2="710" />
+        </g>
+        <g id="complex-grid" stroke="#FDBB30" stroke-width="1.4" stroke-dasharray="5 5" opacity="0">
+          <line x1="540" y1="335" x2="1380" y2="335" />
+          <line x1="540" y1="710" x2="1380" y2="710" />
+          <line x1="540" y1="335" x2="540" y2="710" />
+          <line x1="1380" y1="335" x2="1380" y2="710" />
+          <line x1="540" y1="335" x2="960" y2="230" />
+          <line x1="1380" y1="335" x2="960" y2="230" />
+          <line x1="540" y1="710" x2="960" y2="815" />
+          <line x1="1380" y1="710" x2="960" y2="815" />
+          <circle cx="960" cy="230" r="5" fill="#F58220" />
+          <circle cx="960" cy="815" r="5" fill="#F58220" />
+        </g>
+      </svg>
+
+      <div class="center-hub" id="center-hub"></div>
+
+      <div class="iso-block" id="b1" style="left: 240px; top: 270px;">
+        <div class="iso-ico" id="ic1"></div>
+        <div>
+          <div class="iso-title">Nationwide Presence</div>
+          <div class="iso-hi">देशव्यापी मौजूदगी</div>
+        </div>
+      </div>
+
+      <div class="iso-block" id="b2" style="right: 240px; top: 270px;">
+        <div class="iso-ico" id="ic2"></div>
+        <div>
+          <div class="iso-title">Public Infrastructure</div>
+          <div class="iso-hi">सार्वजनिक इंफ्रास्ट्रक्चर</div>
+        </div>
+      </div>
+
+      <div class="iso-block" id="b3" style="left: 240px; top: 645px;">
+        <div class="iso-ico" id="ic3"></div>
+        <div>
+          <div class="iso-title">Customer Base</div>
+          <div class="iso-hi">विशाल ग्राहक आधार</div>
+        </div>
+      </div>
+
+      <div class="iso-block" id="b4" style="right: 240px; top: 645px;">
+        <div class="iso-ico" id="ic4"></div>
+        <div>
+          <div class="iso-title">Government Backing</div>
+          <div class="iso-hi">सरकारी संरक्षण व समर्थन</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-quote" id="bottom-quote">
+      <div class="quote-pill">लेकिन यही व्यवस्था आगे चलकर चुनौती बनने वाली थी।</div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">सरकारी ढांचा — ताकत से जटिलता तक</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { bsnlIdentityBadge, ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('center-hub').innerHTML = bsnlIdentityBadge({ width: 250 });
+    document.getElementById('ic1').innerHTML = ICONS.network('#F58220', 32);
+    document.getElementById('ic2').innerHTML = ICONS.tower('#FDBB30', 32);
+    document.getElementById('ic3').innerHTML = ICONS.users('#F58220', 32);
+    document.getElementById('ic4').innerHTML = ICONS.govt('#FDBB30', 32);
+
+    const headerWrap = document.getElementById('header-wrap');
+    const centerHub = document.getElementById('center-hub');
+    const complexGrid = document.getElementById('complex-grid');
+    const bottomQuote = document.getElementById('bottom-quote');
+
+    const blocks = [
+      { el: document.getElementById('b1'), ln: document.getElementById('pl1'), rot0: -6, start: 1.5 },
+      { el: document.getElementById('b2'), ln: document.getElementById('pl2'), rot0: 6, start: 2.3 },
+      { el: document.getElementById('b3'), ln: document.getElementById('pl3'), rot0: -6, start: 3.1 },
+      { el: document.getElementById('b4'), ln: document.getElementById('pl4'), rot0: 6, start: 3.9 },
+    ];
+
+    blocks.forEach((b) => {
+      b.len = Math.hypot(b.ln.x2.baseVal.value - b.ln.x1.baseVal.value, b.ln.y2.baseVal.value - b.ln.y1.baseVal.value);
+      b.ln.style.strokeDasharray = b.len;
+      b.ln.style.strokeDashoffset = b.len;
+    });
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+
+      const hp = easeOutBack(seg(t, 0.6, 1.4), 1.1);
+      centerHub.style.opacity = Math.min(1, seg(t, 0.6, 1.0)).toFixed(3);
+      centerHub.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.0, hp).toFixed(4)})`;
+
+      blocks.forEach((b) => {
+        const lp = easeOutCubic(seg(t, b.start, b.start + 0.6));
+        b.ln.style.strokeDashoffset = (b.len * (1 - lp)).toFixed(1);
+
+        const cp = easeOutCubic(seg(t, b.start + 0.2, b.start + 0.9));
+        b.el.style.opacity = cp.toFixed(3);
+        const rot = lerp(b.rot0, 0, cp);
+        b.el.style.transform = `perspective(900px) rotateY(${rot.toFixed(2)}deg) translateY(${((1 - cp) * 18).toFixed(1)}px)`;
+      });
+
+      // Complex network grid emerges
+      complexGrid.setAttribute('opacity', (easeOutCubic(seg(t, 5.5, 7.2)) * 0.72).toFixed(3));
+
+      // Narrative tension sentence
+      applyReveal(bottomQuote, seg(t, 7.4, 8.4), 20);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

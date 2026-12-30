@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .network-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .q-mark {
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 440px;
+    margin-left: -220px;
+    margin-top: -210px;
+    text-align: center;
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 380px;
+    line-height: 1;
+    color: rgba(245, 130, 32, 0.15);
+    text-shadow: 0 0 80px rgba(245, 130, 32, 0.22);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .center-card {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+  }
+
+  .question-wrap {
+    margin-top: 42px;
+    padding: 24px 48px;
+    border-radius: 22px;
+    background: rgba(11, 22, 37, 0.84);
+    border: 1px solid rgba(245, 130, 32, 0.32);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .question-text {
+    font-size: 70px;
+    text-shadow: 0 6px 32px rgba(0, 0, 0, 0.65), 0 0 36px rgba(245, 130, 32, 0.25);
+  }
+
+  .sub-kicker {
+    margin-top: 10px;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.18em;
+    color: var(--bsnl-yellow);
+    text-transform: uppercase;
+  }
+
+  .pulse-ring {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    width: 240px;
+    height: 240px;
+    margin-left: -120px;
+    margin-top: -120px;
+    border-radius: 50%;
+    border: 4px solid #F58220;
+    box-shadow: 0 0 50px rgba(245, 130, 32, 0.75);
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="q-mark" id="qMark">?</div>
+    <div class="pulse-ring" id="pulseRing"></div>
+
+    <svg class="network-svg" viewBox="0 0 1920 1080">
+      <g id="linesGroup"></g>
+    </svg>
+
+    <div class="center-card" id="centerCard"></div>
+
+    <div class="question-wrap" id="questionWrap">
+      <h1 class="hindi-heading question-text">क्या अब BSNL वापसी कर पाएगी?</h1>
+      <div class="sub-kicker">REVIVAL • TECHNOLOGY • EXECUTION</div>
+    </div>
+
+    <div class="source-footer" id="footerNote" style="position:absolute; bottom:34px; width:100%; text-align:center;">BSNL Turning Point • Can Public Telecom Rebound?</div>
+  </div>
+</div>
+
+<script type="module">
+  import { bsnlIdentityBadge } from '../components/icons.js';
+  import { seg, easeOutCubic, easeInOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const centerCard = document.getElementById('centerCard');
+  centerCard.innerHTML = bsnlIdentityBadge('1.34');
+
+  const linesGroup = document.getElementById('linesGroup');
+  const cx = 960, cy = 415;
+
+  const radials = [
+    { x1: 220, y1: 180, x2: cx - 140, y2: cy - 55 },
+    { x1: 1700, y1: 180, x2: cx + 140, y2: cy - 55 },
+    { x1: 170, y1: 490, x2: cx - 155, y2: cy + 5 },
+    { x1: 1750, y1: 490, x2: cx + 155, y2: cy + 5 },
+    { x1: 290, y1: 860, x2: cx - 125, y2: cy + 75 },
+    { x1: 1630, y1: 860, x2: cx + 125, y2: cy + 75 },
+    { x1: 960, y1: 80, x2: cx, y2: cy - 85 },
+    { x1: 520, y1: 130, x2: cx - 80, y2: cy - 80 },
+    { x1: 1400, y1: 130, x2: cx + 80, y2: cy - 80 },
+  ];
+
+  const lineEls = radials.map((r) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const mx = (r.x1 + r.x2) / 2;
+    const my = (r.y1 + r.y2) / 2;
+
+    const segA = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    segA.setAttribute('x1', r.x1);
+    segA.setAttribute('y1', r.y1);
+    segA.setAttribute('x2', mx);
+    segA.setAttribute('y2', my);
+    segA.setAttribute('stroke', '#F58220');
+    segA.setAttribute('stroke-width', '3');
+    segA.setAttribute('stroke-linecap', 'round');
+
+    const segB = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    segB.setAttribute('x1', mx);
+    segB.setAttribute('y1', my);
+    segB.setAttribute('x2', r.x2);
+    segB.setAttribute('y2', r.y2);
+    segB.setAttribute('stroke', '#FDBB30');
+    segB.setAttribute('stroke-width', '3');
+    segB.setAttribute('stroke-linecap', 'round');
+
+    const nodeOuter = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    nodeOuter.setAttribute('cx', r.x1);
+    nodeOuter.setAttribute('cy', r.y1);
+    nodeOuter.setAttribute('r', '7');
+    nodeOuter.setAttribute('fill', '#F58220');
+
+    const nodeMid = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    nodeMid.setAttribute('cx', mx);
+    nodeMid.setAttribute('cy', my);
+    nodeMid.setAttribute('r', '5');
+    nodeMid.setAttribute('fill', '#FDBB30');
+
+    g.append(segA, segB, nodeOuter, nodeMid);
+    linesGroup.appendChild(g);
+    return { g, segA, segB, nodeMid, r, mx, my };
+  });
+
+  const qMark = document.getElementById('qMark');
+  const questionWrap = document.getElementById('questionWrap');
+  const pulseRing = document.getElementById('pulseRing');
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.03, easeOutCubic(seg(t, 0.0, 11.8)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    // Center identity card
+    const cProg = easeOutBack(seg(t, 0.2, 1.3));
+    centerCard.style.opacity = seg(t, 0.2, 0.9).toFixed(3);
+    centerCard.style.transform = `translateY(-45px) scale(${lerp(0.86, 1.0, cProg).toFixed(3)})`;
+
+    // Disconnected lines start drifting broken (1.0 -> 3.5s) then smoothly snap & reconnect (3.5 -> 7.2s)
+    const reconnect = easeInOutCubic(seg(t, 3.4, 7.2));
+    lineEls.forEach((item, idx) => {
+      const fade = seg(t, 0.6 + idx * 0.08, 1.4 + idx * 0.08);
+      item.g.setAttribute('opacity', fade.toFixed(3));
+
+      const gap = (1 - reconnect) * 34;
+      const dx = item.r.x2 - item.r.x1;
+      const dy = item.r.y2 - item.r.y1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+
+      // Drift offsets perpendicular/along when disconnected
+      const drift = (1 - reconnect) * Math.sin(t * 1.4 + idx) * 14;
+      item.segA.setAttribute('x2', (item.mx - ux * gap + uy * drift).toFixed(1));
+      item.segA.setAttribute('y2', (item.my - uy * gap - ux * drift).toFixed(1));
+
+      item.segB.setAttribute('x1', (item.mx + ux * gap - uy * drift).toFixed(1));
+      item.segB.setAttribute('y1', (item.my + uy * gap + ux * drift).toFixed(1));
+
+      item.nodeMid.setAttribute('opacity', reconnect.toFixed(3));
+    });
+
+    // Large question mark behind center card (5.0 -> 6.8s)
+    const qFade = easeOutCubic(seg(t, 5.0, 6.8));
+    qMark.style.opacity = qFade.toFixed(3);
+    qMark.style.transform = `scale(${lerp(0.8, 1.02, qFade).toFixed(3)})`;
+
+    // Main question reveal (6.4 -> 7.8s)
+    applyReveal(questionWrap, seg(t, 6.4, 7.7), 24);
+
+    // Bright orange signal pulse at end (9.2 -> 11.8s)
+    const pPulse = easeOutCubic(seg(t, 9.2, 11.6));
+    if (pPulse > 0) {
+      pulseRing.style.opacity = (Math.sin(pPulse * Math.PI) * 0.92).toFixed(3);
+      pulseRing.style.transform = `scale(${lerp(0.9, 4.6, pPulse).toFixed(3)})`;
+    } else {
+      pulseRing.style.opacity = '0';
+    }
+
+    footerNote.style.opacity = seg(t, 1.2, 2.0).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 68px 110px 62px;
+  }
+
+  .header-block {
+    text-align: center;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .title-main {
+    font-size: 66px;
+    margin-top: 10px;
+  }
+
+  .chart-card {
+    width: 1380px;
+    height: 690px;
+    position: relative;
+    padding: 46px 86px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    z-index: 3;
+    opacity: 0;
+    background: linear-gradient(180deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.97) 100%);
+  }
+
+  .chart-area {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    border-bottom: 2px solid rgba(168, 179, 194, 0.35);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 0 90px;
+  }
+
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed rgba(168, 179, 194, 0.16);
+    display: flex;
+    align-items: center;
+  }
+
+  .grid-label {
+    font-family: var(--font-en);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transform: translateY(-14px);
+    opacity: 0.72;
+  }
+
+  .bar-col {
+    position: relative;
+    width: 340px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 2;
+  }
+
+  .bar-value {
+    margin-bottom: 16px;
+    text-align: center;
+    flex-shrink: 0;
+    opacity: 0;
+  }
+
+  .bar-num {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 50px;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .bar-approx {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FF8E8E;
+    margin-bottom: 4px;
+  }
+
+  .bar-unit {
+    font-family: var(--font-en);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .bar-body {
+    width: 220px;
+    height: 0px;
+    flex-shrink: 0;
+    border-radius: 14px 14px 0 0;
+    background: linear-gradient(180deg, #FF5A5A 0%, #D92B2B 65%, #9B1616 100%);
+    box-shadow: 0 0 36px rgba(255, 69, 69, 0.32), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-body.bar-two {
+    background: linear-gradient(180deg, #FF4545 0%, #C81E1E 60%, #8C1111 100%);
+    box-shadow: 0 0 46px rgba(255, 69, 69, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  .bar-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.02) 45%, rgba(0,0,0,0.16) 100%);
+  }
+
+  .x-labels {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 90px 0;
+  }
+
+  .x-label {
+    width: 340px;
+    text-align: center;
+    opacity: 0;
+  }
+
+  .x-fy {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--text-primary);
+  }
+
+  .x-sub {
+    font-family: var(--font-en);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .delta-badge {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    margin-left: -155px;
+    width: 310px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: rgba(255, 69, 69, 0.16);
+    border: 1.5px solid rgba(255, 69, 69, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .delta-top {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 22px;
+    color: #FF7B7B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .delta-sub {
+    font-family: var(--font-hi-sub);
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--text-primary);
+    margin-top: 2px;
+  }
+
+  .trend-svg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header-block" id="headerBlock">
+      <div class="en-kicker" style="color: #FF7878;">FINANCIAL LOSS COMPARISON • FY 2018–19 vs 2019–20</div>
+      <h1 class="hindi-heading title-main">आर्थिक संकट गहराता गया</h1>
+    </div>
+
+    <div class="doc-card chart-card" id="chartCard">
+      <div class="delta-badge" id="deltaBadge">
+        <div class="delta-top">▲ +₹596 Cr Approx.</div>
+        <div class="delta-sub">घाटे में लगातार बढ़ोतरी</div>
+      </div>
+
+      <div class="chart-area">
+        <div class="grid-lines">
+          <div class="grid-line" style="top: 135px;"><span class="grid-label">₹16,000 Cr</span></div>
+          <div class="grid-line" style="top: 225px;"><span class="grid-label">₹12,000 Cr</span></div>
+          <div class="grid-line" style="top: 315px;"><span class="grid-label">₹8,000 Cr</span></div>
+          <div class="grid-line" style="top: 405px;"><span class="grid-label">₹4,000 Cr</span></div>
+        </div>
+
+        <svg class="trend-svg" viewBox="0 0 1208 500" preserveAspectRatio="none">
+          <path id="trendArc" d="M 340 162 Q 604 108 868 142" fill="none" stroke="#FF6B6B" stroke-width="3.5" stroke-dasharray="560" stroke-dashoffset="560" />
+          <polygon id="trendArrow" points="862,134 880,144 860,151" fill="#FF6B6B" opacity="0" />
+        </svg>
+
+        <div class="bar-col">
+          <div class="bar-value" id="val1">
+            <div class="bar-num" id="num1">₹0</div>
+            <div class="bar-unit">Crore Net Loss</div>
+          </div>
+          <div class="bar-body" id="bar1"><div class="bar-sheen"></div></div>
+        </div>
+
+        <div class="bar-col">
+          <div class="bar-value" id="val2">
+            <div class="bar-approx">APPROXIMATELY</div>
+            <div class="bar-num" id="num2" style="color: #FF7878;">₹0</div>
+            <div class="bar-unit">Crore Net Loss</div>
+          </div>
+          <div class="bar-body bar-two" id="bar2"><div class="bar-sheen"></div></div>
+        </div>
+      </div>
+
+      <div class="x-labels">
+        <div class="x-label" id="x1">
+          <div class="x-fy">FY 2018–19</div>
+          <div class="x-sub">Audited Loss</div>
+        </div>
+        <div class="x-label" id="x2">
+          <div class="x-fy">FY 2019–20</div>
+          <div class="x-sub">Deepening Deficit</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote">BSNL Financial Loss Comparison • Figures in ₹ Crore</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutQuint, easeOutBack, lerp, formatIndianNumber, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 9.0;
+
+  // Bar 2 slightly higher than Bar 1 cleanly without flex clipping
+  const H1 = 290;
+  const H2 = 318;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const chartCard = document.getElementById('chartCard');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const val1 = document.getElementById('val1');
+  const val2 = document.getElementById('val2');
+  const num1 = document.getElementById('num1');
+  const num2 = document.getElementById('num2');
+  const x1 = document.getElementById('x1');
+  const x2 = document.getElementById('x2');
+  const deltaBadge = document.getElementById('deltaBadge');
+  const trendArc = document.getElementById('trendArc');
+  const trendArrow = document.getElementById('trendArrow');
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 8.8)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.1, 0.9), 22);
+    applyReveal(chartCard, seg(t, 0.35, 1.2), 26);
+    applyReveal(x1, seg(t, 0.8, 1.5), 14);
+    applyReveal(x2, seg(t, 1.0, 1.7), 14);
+
+    // Bar 1 rises (1.2 -> 3.3s)
+    const p1 = easeOutQuint(seg(t, 1.2, 3.3));
+    bar1.style.height = `${(p1 * H1).toFixed(1)}px`;
+    val1.style.opacity = seg(t, 1.2, 1.8).toFixed(3);
+    num1.textContent = `₹${formatIndianNumber(Math.round(p1 * 14904))}`;
+
+    // Bar 2 rises higher (3.5 -> 5.8s)
+    const p2 = easeOutQuint(seg(t, 3.5, 5.8));
+    bar2.style.height = `${(p2 * H2).toFixed(1)}px`;
+    val2.style.opacity = seg(t, 3.5, 4.1).toFixed(3);
+    num2.textContent = `~₹${formatIndianNumber(Math.round(p2 * 15500))}`;
+
+    // Trend arc & highlight badge (5.8 -> 7.4s)
+    const pArc = easeOutCubic(seg(t, 5.7, 6.9));
+    trendArc.style.strokeDashoffset = (560 * (1 - pArc)).toFixed(1);
+    trendArrow.setAttribute('opacity', seg(t, 6.6, 6.95).toFixed(3));
+
+    const pBadge = easeOutBack(seg(t, 6.2, 7.2));
+    deltaBadge.style.opacity = seg(t, 6.2, 6.7).toFixed(3);
+    deltaBadge.style.transform = `scale(${lerp(0.84, 1.0, pBadge).toFixed(3)})`;
+
+    // Subtle crimson highlight pulse on Bar 2 at end
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4.5);
+    const glow = seg(t, 6.5, 7.5);
+    bar2.style.boxShadow = `0 0 ${(44 + glow * 26 * pulse).toFixed(1)}px rgba(255, 69, 69, ${(0.4 + glow * 0.25).toFixed(2)}), inset 0 2px 0 rgba(255, 255, 255, 0.28)`;
+
+    footerNote.style.opacity = seg(t, 1.0, 1.8).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

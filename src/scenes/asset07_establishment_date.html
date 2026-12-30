@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 07 – BSNL Establishment Date</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(245, 130, 32, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .building-bg {
+      position: absolute;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%);
+      opacity: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .center-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-bottom: 40px;
+      z-index: 12;
+    }
+
+    .est-kicker {
+      color: var(--bsnl-yellow);
+      margin-bottom: 20px;
+      opacity: 0;
+    }
+
+    .date-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .date-num {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 118px;
+      line-height: 1;
+      color: var(--text-primary);
+      text-shadow: 0 0 38px rgba(245, 130, 32, 0.48);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+    }
+
+    .date-month {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 88px;
+      line-height: 1;
+      color: var(--bsnl-orange);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+    }
+
+    .divider-line {
+      width: 0px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #F58220, #FDBB30, #F58220, transparent);
+      margin: 8px auto 24px auto;
+    }
+
+    .company-name {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 38px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      min-height: 48px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .company-hi {
+      margin-top: 10px;
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 22px;
+      color: #C2CDD9;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <!-- Minimal Corporate Building Silhouette (No fake seals or documents) -->
+    <svg class="building-bg" id="building-bg" width="1100" height="580" viewBox="0 0 1100 580" fill="none">
+      <defs>
+        <linearGradient id="bld-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2D4A6E" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#0B192C" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <!-- Left wing -->
+      <rect x="130" y="210" width="210" height="370" rx="6" fill="url(#bld-grad)" stroke="#3B5D84" stroke-width="1.5" />
+      <!-- Center corporate tower -->
+      <rect x="370" y="70" width="360" height="510" rx="8" fill="url(#bld-grad)" stroke="#F58220" stroke-opacity="0.48" stroke-width="2" />
+      <rect x="440" y="42" width="220" height="28" rx="4" fill="#1F3754" stroke="#F58220" stroke-opacity="0.55" />
+      <!-- Right wing -->
+      <rect x="760" y="185" width="210" height="395" rx="6" fill="url(#bld-grad)" stroke="#3B5D84" stroke-width="1.5" />
+      <!-- Subtle architectural window strips -->
+      <g fill="#F58220" opacity="0.22">
+        <rect x="405" y="120" width="290" height="8" rx="2" />
+        <rect x="405" y="160" width="290" height="8" rx="2" />
+        <rect x="405" y="200" width="290" height="8" rx="2" />
+        <rect x="405" y="240" width="290" height="8" rx="2" />
+      </g>
+    </svg>
+
+    <div class="center-stage">
+      <div class="est-kicker en-kicker" id="kicker">FOUNDATION MILESTONE · CORPORATE INCEPTION</div>
+
+      <div class="date-row">
+        <span class="date-num" id="day-num">1</span>
+        <span class="date-month" id="month-txt">अक्टूबर</span>
+        <span class="date-num" id="year-num">1990</span>
+      </div>
+
+      <div class="divider-line" id="div-line"></div>
+
+      <div class="company-name" id="company-name"></div>
+      <div class="company-hi" id="company-hi">भारत संचार निगम लिमिटेड की आधिकारिक स्थापना</div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">स्थापना दिवस · 1 अक्टूबर 2000</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeOutCubic, easeOutQuint, lerp, applyReveal } from '../components/easing.js';
+
+    const FULL_TITLE = 'BHARAT SANCHAR NIGAM LIMITED';
+    const buildingBg = document.getElementById('building-bg');
+    const kicker = document.getElementById('kicker');
+    const dayNum = document.getElementById('day-num');
+    const monthTxt = document.getElementById('month-txt');
+    const yearNum = document.getElementById('year-num');
+    const divLine = document.getElementById('div-line');
+    const companyName = document.getElementById('company-name');
+    const companyHi = document.getElementById('company-hi');
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      buildingBg.style.opacity = (easeOutCubic(seg(t, 0.2, 2.2)) * 0.9).toFixed(3);
+      applyReveal(kicker, seg(t, 0.4, 1.1), 14);
+
+      // Date smooth number reveal
+      dayNum.style.opacity = easeOutCubic(seg(t, 0.9, 1.5)).toFixed(3);
+      applyReveal(monthTxt, seg(t, 1.2, 1.9), 18);
+
+      const yp = easeOutQuint(seg(t, 1.4, 3.0));
+      yearNum.style.opacity = Math.min(1, seg(t, 1.4, 1.8)).toFixed(3);
+      yearNum.textContent = Math.round(lerp(1990, 2000, yp)).toString();
+
+      // Divider line draw
+      const dp = easeOutCubic(seg(t, 2.8, 3.8));
+      divLine.style.width = `${(dp * 660).toFixed(1)}px`;
+
+      // Letter-by-letter reveal: Bharat Sanchar Nigam Limited
+      const lp = seg(t, 3.4, 6.2);
+      const charCount = Math.floor(lp * FULL_TITLE.length);
+      companyName.textContent = FULL_TITLE.slice(0, charCount);
+
+      applyReveal(companyHi, seg(t, 6.0, 7.0), 14);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

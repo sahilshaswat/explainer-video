@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 22 – Operating Expenses vs Network Investment</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 26% 52%, rgba(255, 69, 69, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 74% 52%, rgba(245, 130, 32, 0.12) 0%, transparent 46%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 48px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .balance-layout {
+      position: absolute;
+      top: 195px;
+      left: 72px;
+      right: 72px;
+      bottom: 98px;
+      display: grid;
+      grid-template-columns: 470px 1fr 470px;
+      gap: 24px;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .side-card {
+      padding: 28px;
+      opacity: 0;
+    }
+
+    .side-title {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+
+    .side-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 17px;
+      color: #C2CDD9;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(72, 104, 138, 0.45);
+    }
+
+    .tag-row {
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: rgba(10, 21, 36, 0.78);
+      border: 1px solid rgba(72, 104, 138, 0.42);
+      margin-bottom: 12px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag-row span.hi {
+      font-family: var(--font-hindi-body);
+      font-size: 14px;
+      color: #A8B3C2;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--loss-red); margin-bottom: 6px;">
+        CAPITAL ALLOCATION · STRUCTURAL IMBALANCE
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">संचालन खर्च बनाम नेटवर्क निवेश</h1>
+    </div>
+
+    <div class="balance-layout">
+      <!-- LEFT: Operating Expenses -->
+      <div class="doc-card side-card" id="left-card" style="border-top: 4px solid var(--loss-red);">
+        <div class="side-title" style="color: var(--loss-red);">Operating Expenses</div>
+        <div class="side-hi">भारी नियमित संचालन और वेतन लागत</div>
+        <div class="tag-row">Employee Costs <span class="hi">वेतन खर्च</span></div>
+        <div class="tag-row">Administrative Costs <span class="hi">प्रशासनिक व्यय</span></div>
+        <div class="tag-row" style="margin-bottom: 0;">Maintenance <span class="hi">नेटवर्क रखरखाव</span></div>
+      </div>
+
+      <!-- CENTER: Symbolic Balance Scale -->
+      <div style="opacity: 0;" id="scale-wrap">
+        <svg viewBox="0 0 760 520" width="100%" height="480" style="overflow: visible;">
+          <rect x="270" y="450" width="220" height="22" rx="6" fill="#2A405A" stroke="#53779E" stroke-width="1.5" />
+          <path d="M 380 140 L 348 450 H 412 Z" fill="#1D334D" stroke="#4D7198" stroke-width="2" />
+          <circle cx="380" cy="140" r="16" fill="#F58220" stroke="#07111F" stroke-width="4" />
+
+          <g id="beam" transform="rotate(0 380 140)">
+            <rect x="85" y="132" width="590" height="16" rx="8" fill="#B8C8DA" />
+            <circle cx="110" cy="140" r="9" fill="#FF4545" />
+            <circle cx="650" cy="140" r="9" fill="#F58220" />
+
+            <!-- Heavy Left Pan: OpEx (Red) -->
+            <g id="pan-l" transform="rotate(0 110 140)">
+              <line x1="110" y1="140" x2="62" y2="275" stroke="#89A4C2" stroke-width="2" />
+              <line x1="110" y1="140" x2="158" y2="275" stroke="#89A4C2" stroke-width="2" />
+              <path d="M 38 275 Q 110 315, 182 275 Z" fill="#3B1A24" stroke="#FF4545" stroke-width="2.5" />
+              <rect x="58" y="200" width="104" height="75" rx="8" fill="#FF4545" />
+              <text x="110" y="244" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="800" font-size="18">OPEX</text>
+            </g>
+
+            <!-- Light Right Pan: Network Investment (Orange) -->
+            <g id="pan-r" transform="rotate(0 650 140)">
+              <line x1="650" y1="140" x2="602" y2="275" stroke="#89A4C2" stroke-width="2" />
+              <line x1="650" y1="140" x2="698" y2="275" stroke="#89A4C2" stroke-width="2" />
+              <path d="M 578 275 Q 650 315, 722 275 Z" fill="#284361" stroke="#F58220" stroke-width="2.5" />
+              <rect x="612" y="228" width="76" height="47" rx="8" fill="#F58220" />
+              <text x="650" y="257" text-anchor="middle" fill="#07111F" font-family="Inter, sans-serif" font-weight="800" font-size="15">CAPEX</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- RIGHT: Network Investment -->
+      <div class="doc-card side-card" id="right-card" style="border-top: 4px solid var(--bsnl-orange);">
+        <div class="side-title" style="color: var(--bsnl-orange);">Network Investment</div>
+        <div class="side-hi">भविष्य की तकनीक और आधुनिकीकरण</div>
+        <div class="tag-row">Technology Upgrade <span class="hi">तकनीकी अपग्रेड</span></div>
+        <div class="tag-row">Infrastructure <span class="hi">टावर व फाइबर</span></div>
+        <div class="tag-row" style="margin-bottom: 0;">Modernisation <span class="hi">आधुनिकीकरण</span></div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">प्रतीकात्मक संतुलन — पूंजी निवेश पर भारी पड़ता नियमित संचालन खर्च</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    const headerWrap = document.getElementById('header-wrap');
+    const leftCard = document.getElementById('left-card');
+    const rightCard = document.getElementById('right-card');
+    const scaleWrap = document.getElementById('scale-wrap');
+    const beam = document.getElementById('beam');
+    const panL = document.getElementById('pan-l');
+    const panR = document.getElementById('pan-r');
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+      applyReveal(leftCard, seg(t, 0.8, 1.7), 20);
+      applyReveal(scaleWrap, seg(t, 1.1, 2.0), 18);
+      applyReveal(rightCard, seg(t, 1.5, 2.4), 20);
+
+      // Tilts towards heavy Operating Expenses on left (-15.5 deg)
+      const tilt = lerp(0, -15.5, easeInOutCubic(seg(t, 2.5, 8.2)));
+      beam.setAttribute('transform', `rotate(${tilt.toFixed(2)} 380 140)`);
+      panL.setAttribute('transform', `rotate(${(-tilt).toFixed(2)} 110 140)`);
+      panR.setAttribute('transform', `rotate(${(-tilt).toFixed(2)} 650 140)`);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

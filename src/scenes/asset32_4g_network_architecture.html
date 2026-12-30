@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 58px 90px 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 58px;
+    color: var(--text-primary);
+    margin-top: 6px;
+  }
+
+  .arch-card {
+    width: 1700px;
+    height: 690px;
+    padding: 20px;
+    position: relative;
+    background: linear-gradient(160deg, rgba(24, 44, 68, 0.94) 0%, rgba(12, 24, 40, 0.98) 100%);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker" style="color:#00D4FF;">END-TO-END TELECOM INFRASTRUCTURE • 4G ARCHITECTURE</div>
+      <h1 class="title">4G Network Architecture</h1>
+    </div>
+
+    <div class="doc-card arch-card" id="archCard">
+      <svg viewBox="0 0 1660 650" width="100%" height="100%">
+        <defs>
+          <filter id="cyanGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1660" height="650">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Isometric Floor Grid -->
+        <g stroke="rgba(0, 212, 255, 0.08)" stroke-width="1">
+          <line x1="80" y1="530" x2="1580" y2="530"/>
+          <line x1="120" y1="480" x2="1540" y2="480"/>
+          <line x1="160" y1="430" x2="1500" y2="430"/>
+        </g>
+
+        <!-- Connection Lines -->
+        <!-- 5 Smartphone (210,375) -> 1 Tower (500,260) -->
+        <path id="path1" d="M 245 340 Q 360 220 475 210" fill="none" stroke="#00D4FF" stroke-width="3" stroke-dasharray="6 6" filter="url(#cyanGlow)" opacity="0" />
+        <!-- 1 Tower (520,415) -> 2 RAN (790,340) -->
+        <path id="path2" d="M 540 420 L 730 365" fill="none" stroke="#00D4FF" stroke-width="4" filter="url(#cyanGlow)" stroke-dasharray="260" stroke-dashoffset="260" />
+        <!-- 2 RAN (860,340) -> 4 Fibre (1095,380) -->
+        <path id="path3" d="M 885 350 L 1055 385" fill="none" stroke="#00D4FF" stroke-width="4" filter="url(#cyanGlow)" stroke-dasharray="240" stroke-dashoffset="240" />
+        <!-- 4 Fibre (1160,370) -> 3 Core Network (1380,295) -->
+        <path id="path4" d="M 1185 365 L 1355 305" fill="none" stroke="#00D4FF" stroke-width="4" filter="url(#cyanGlow)" stroke-dasharray="240" stroke-dashoffset="240" />
+
+        <!-- Node 5: Smartphone (Left) -->
+        <g id="n5" opacity="0">
+          <ellipse cx="205" cy="455" rx="68" ry="22" fill="rgba(0,212,255,0.14)"/>
+          <rect x="165" y="295" width="80" height="145" rx="14" fill="#13263E" stroke="#00D4FF" stroke-width="3"/>
+          <rect x="174" y="312" width="62" height="106" rx="6" fill="#0A1727"/>
+          <circle cx="205" cy="428" r="4" fill="#00D4FF"/>
+          <rect x="184" y="335" width="42" height="10" rx="3" fill="#00D4FF" opacity="0.7"/>
+          <rect x="184" y="355" width="32" height="8" rx="3" fill="#F5F7FA" opacity="0.45"/>
+          <rect x="184" y="372" width="42" height="28" rx="4" fill="rgba(0,212,255,0.2)" stroke="#00D4FF" stroke-width="1"/>
+          <text x="205" y="510" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">5. Smartphone</text>
+          <text x="205" y="538" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#00D4FF">END USER DEVICE</text>
+        </g>
+
+        <!-- Node 1: Telecom Tower -->
+        <g id="n1" opacity="0">
+          <ellipse cx="515" cy="465" rx="76" ry="24" fill="rgba(245,130,32,0.14)"/>
+          <polygon points="480,455 515,180 550,455" fill="none" stroke="#DCE6F2" stroke-width="3.5" stroke-linejoin="round"/>
+          <line x1="490" y1="380" x2="540" y2="380" stroke="#90A9C7" stroke-width="2.5"/>
+          <line x1="497" y1="310" x2="533" y2="310" stroke="#90A9C7" stroke-width="2.5"/>
+          <line x1="504" y1="245" x2="526" y2="245" stroke="#90A9C7" stroke-width="2.5"/>
+          <line x1="485" y1="440" x2="536" y2="380" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="545" y1="440" x2="494" y2="380" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="493" y1="375" x2="530" y2="310" stroke="#6E8BAE" stroke-width="2"/>
+          <line x1="537" y1="375" x2="500" y2="310" stroke="#6E8BAE" stroke-width="2"/>
+          <circle cx="515" cy="176" r="8" fill="#00D4FF"/>
+          <path d="M495 168a24 24 0 0 1 40 0" fill="none" stroke="#00D4FF" stroke-width="2.5"/>
+          <text x="515" y="510" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">1. Telecom Tower</text>
+          <text x="515" y="538" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#FDBB30">BASE TRANSCEIVER</text>
+        </g>
+
+        <!-- Node 2: Radio Access Network (Isometric Shelter + Antenna Controller) -->
+        <g id="n2" opacity="0">
+          <ellipse cx="810" cy="435" rx="82" ry="25" fill="rgba(0,212,255,0.14)"/>
+          <polygon points="750,330 810,300 870,330 810,360" fill="#2F527A" stroke="#00D4FF" stroke-width="2"/>
+          <polygon points="750,330 810,360 810,425 750,395" fill="#1A304A" stroke="#3D6594" stroke-width="1.5"/>
+          <polygon points="870,330 810,360 810,425 870,395" fill="#244063" stroke="#3D6594" stroke-width="1.5"/>
+          <line x1="764" y1="358" x2="796" y2="374" stroke="#00D4FF" stroke-width="4" stroke-linecap="round"/>
+          <line x1="764" y1="376" x2="796" y2="392" stroke="#20D68A" stroke-width="4" stroke-linecap="round"/>
+          <text x="810" y="510" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">2. Radio Access Network</text>
+          <text x="810" y="538" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#00D4FF">eNodeB / RAN PROCESSING</text>
+        </g>
+
+        <!-- Node 4: Fibre Connectivity (Optical Ring / Backhaul Hub) -->
+        <g id="n4" opacity="0">
+          <ellipse cx="1120" cy="450" rx="76" ry="24" fill="rgba(0,212,255,0.16)"/>
+          <polygon points="1065,375 1120,348 1175,375 1120,402" fill="#284A70" stroke="#00D4FF" stroke-width="2"/>
+          <polygon points="1065,375 1120,402 1120,435 1065,408" fill="#172C45" stroke="#00D4FF" stroke-width="1.5"/>
+          <polygon points="1175,375 1120,402 1120,435 1175,408" fill="#1F3A59" stroke="#00D4FF" stroke-width="1.5"/>
+          <circle cx="1120" cy="375" r="14" fill="none" stroke="#00D4FF" stroke-width="3"/>
+          <circle cx="1120" cy="375" r="5" fill="#F5F7FA"/>
+          <text x="1120" y="510" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">4. Fibre Connectivity</text>
+          <text x="1120" y="538" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#00D4FF">OPTICAL BACKHAUL</text>
+        </g>
+
+        <!-- Node 3: Core Network (Isometric Dual Server Cluster) -->
+        <g id="n3" opacity="0">
+          <ellipse cx="1430" cy="425" rx="95" ry="28" fill="rgba(32,214,138,0.14)"/>
+          <!-- Rack A -->
+          <polygon points="1365,245 1415,220 1465,245 1415,270" fill="#325982" stroke="#00D4FF" stroke-width="2"/>
+          <polygon points="1365,245 1415,270 1415,395 1365,370" fill="#182D47" stroke="#4872A0" stroke-width="1.5"/>
+          <polygon points="1465,245 1415,270 1415,395 1465,370" fill="#234063" stroke="#4872A0" stroke-width="1.5"/>
+          <!-- Rack B -->
+          <polygon points="1430,275 1480,250 1530,275 1480,300" fill="#325982" stroke="#20D68A" stroke-width="2"/>
+          <polygon points="1430,275 1480,300 1480,415 1430,390" fill="#182D47" stroke="#4872A0" stroke-width="1.5"/>
+          <polygon points="1530,275 1480,300 1480,415 1530,390" fill="#234063" stroke="#4872A0" stroke-width="1.5"/>
+          <line x1="1442" y1="305" x2="1468" y2="318" stroke="#00D4FF" stroke-width="4" stroke-linecap="round"/>
+          <line x1="1442" y1="325" x2="1468" y2="338" stroke="#20D68A" stroke-width="4" stroke-linecap="round"/>
+          <line x1="1442" y1="345" x2="1468" y2="358" stroke="#F58220" stroke-width="4" stroke-linecap="round"/>
+          <text x="1445" y="510" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">3. Core Network</text>
+          <text x="1445" y="538" text-anchor="middle" font-family="Inter" font-weight="500" font-size="16" fill="#20D68A">EVOLVED PACKET CORE</text>
+        </g>
+
+        <!-- Traveling Data Packets -->
+        <g id="packetsLayer" opacity="0">
+          <circle id="pkt1" cx="245" cy="340" r="8" fill="#00D4FF" filter="url(#cyanGlow)"/>
+          <circle id="pkt2" cx="245" cy="340" r="6" fill="#F5F7FA"/>
+          <circle id="pkt3" cx="245" cy="340" r="7" fill="#20D68A"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="source-footer" id="footerNote">4G Packet Architecture • Smartphone ↔ Tower ↔ RAN ↔ Fibre ↔ Core</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const archCard = document.getElementById('archCard');
+  const nodes = [
+    document.getElementById('n5'),
+    document.getElementById('n1'),
+    document.getElementById('n2'),
+    document.getElementById('n4'),
+    document.getElementById('n3'),
+  ];
+  const path1 = document.getElementById('path1');
+  const path2 = document.getElementById('path2');
+  const path3 = document.getElementById('path3');
+  const path4 = document.getElementById('path4');
+  const packetsLayer = document.getElementById('packetsLayer');
+  const pkts = [document.getElementById('pkt1'), document.getElementById('pkt2'), document.getElementById('pkt3')];
+  const footerNote = document.getElementById('footerNote');
+
+  function sampleRoute(u) {
+    // 4 segments: Smartphone(245,340) -> Tower(490,220) -> RAN(780,360) -> Fibre(1100,380) -> Core(1395,300)
+    const pts = [[245, 340], [490, 220], [780, 360], [1100, 380], [1395, 300]];
+    const scaled = Math.max(0, Math.min(0.999, u)) * 4;
+    const idx = Math.floor(scaled);
+    const local = scaled - idx;
+    return [lerp(pts[idx][0], pts[idx + 1][0], local), lerp(pts[idx][1], pts[idx + 1][1], local)];
+  }
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 11.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 0.9), 20);
+    applyReveal(archCard, seg(t, 0.4, 1.3), 24);
+
+    nodes.forEach((n, idx) => {
+      n.setAttribute('opacity', seg(t, 0.9 + idx * 0.75, 1.7 + idx * 0.75).toFixed(3));
+    });
+
+    path1.setAttribute('opacity', seg(t, 2.1, 3.0).toFixed(3));
+    path2.setAttribute('stroke-dashoffset', (260 * (1 - easeOutCubic(seg(t, 2.8, 3.8)))).toFixed(1));
+    path3.setAttribute('stroke-dashoffset', (240 * (1 - easeOutCubic(seg(t, 3.6, 4.6)))).toFixed(1));
+    path4.setAttribute('stroke-dashoffset', (240 * (1 - easeOutCubic(seg(t, 4.4, 5.4)))).toFixed(1));
+
+    const pFlow = seg(t, 4.8, 5.6);
+    packetsLayer.setAttribute('opacity', pFlow.toFixed(3));
+    if (pFlow > 0) {
+      pkts.forEach((p, idx) => {
+        const phase = ((t - 4.8) * 0.42 + idx * 0.33) % 1;
+        const [x, y] = sampleRoute(phase);
+        p.setAttribute('cx', x.toFixed(1));
+        p.setAttribute('cy', y.toFixed(1));
+      });
+    }
+
+    footerNote.style.opacity = seg(t, 1.2, 2.0).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 14 – Financial Pressure Dashboard</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 65% 52%, rgba(255, 69, 69, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 50px;
+      left: 72px;
+      right: 72px;
+      z-index: 15;
+    }
+
+    .dash-grid {
+      position: absolute;
+      top: 205px;
+      left: 72px;
+      right: 72px;
+      bottom: 98px;
+      display: grid;
+      grid-template-columns: 760px 1fr;
+      gap: 28px;
+      z-index: 12;
+    }
+
+    .indicators-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .ind-card {
+      flex: 1;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+    }
+
+    .ind-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ind-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text-primary);
+    }
+
+    .ind-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: #C2CDD9;
+      margin-top: 2px;
+    }
+
+    .ind-status {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .track {
+      height: 12px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(7, 17, 31, 0.85);
+      border: 1px solid rgba(72, 104, 138, 0.45);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+    }
+
+    /* Right Balance Scale Panel */
+    .scale-panel {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--loss-red); margin-bottom: 8px;">
+        FINANCIAL PRESSURE DASHBOARD · OPERATIONAL IMBALANCE
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">वित्तीय दबाव और असंतुलन का डैशबोर्ड</h1>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Left 3 Animated Indicators -->
+      <div class="indicators-col">
+        <div class="doc-card ind-card" id="c1" style="border-left: 4px solid var(--loss-red);">
+          <div class="ind-top">
+            <div>
+              <div class="ind-title">1. Revenue Pressure</div>
+              <div class="ind-hi">गिरते ग्राहक और राजस्व पर दबाव</div>
+            </div>
+            <div class="ind-status" style="background: rgba(255,69,69,0.18); color: #FF7878; border: 1px solid rgba(255,69,69,0.5);">HIGH STRESS</div>
+          </div>
+          <div class="track"><div class="fill" id="f1" style="background: linear-gradient(90deg, #F58220, #FF4545);"></div></div>
+        </div>
+
+        <div class="doc-card ind-card" id="c2" style="border-left: 4px solid var(--loss-red);">
+          <div class="ind-top">
+            <div>
+              <div class="ind-title">2. Employee Expenses</div>
+              <div class="ind-hi">बढ़ता कर्मचारी वेतन और संचालन भार</div>
+            </div>
+            <div class="ind-status" style="background: rgba(255,69,69,0.18); color: #FF7878; border: 1px solid rgba(255,69,69,0.5);">CRITICAL LOAD</div>
+          </div>
+          <div class="track"><div class="fill" id="f2" style="background: linear-gradient(90deg, #FF5959, #FF4545);"></div></div>
+        </div>
+
+        <div class="doc-card ind-card" id="c3" style="border-left: 4px solid var(--bsnl-orange);">
+          <div class="ind-top">
+            <div>
+              <div class="ind-title">3. Technology Investment</div>
+              <div class="ind-hi">4G अपग्रेड के लिए सीमित पूंजी निवेश</div>
+            </div>
+            <div class="ind-status" style="background: rgba(245,130,32,0.18); color: #FDBB30; border: 1px solid rgba(245,130,32,0.5);">CONSTRAINED</div>
+          </div>
+          <div class="track"><div class="fill" id="f3" style="background: linear-gradient(90deg, #F58220, #FDBB30);"></div></div>
+        </div>
+      </div>
+
+      <!-- Right Tilting Balance Scale -->
+      <div class="doc-card scale-panel" id="scale-panel">
+        <div>
+          <div class="hindi-heading" style="font-size: 26px;">वित्तीय संतुलन तराजू</div>
+          <div class="hindi-sub" style="font-size: 15px;">बढ़ते खर्च के दबाव से घाटे की ओर झुकता संतुलन</div>
+        </div>
+
+        <svg viewBox="0 0 880 480" width="100%" height="440" style="overflow: visible;">
+          <!-- Fulcrum Base -->
+          <rect x="330" y="420" width="220" height="22" rx="6" fill="#2A405A" stroke="#53779E" stroke-width="1.5" />
+          <path d="M 440 130 L 405 420 H 475 Z" fill="#1D334D" stroke="#4D7198" stroke-width="2" />
+          <circle cx="440" cy="130" r="16" fill="#F58220" stroke="#07111F" stroke-width="4" />
+
+          <!-- Tilting Beam Assembly (rotates around 440, 130) -->
+          <g id="beam-group" transform="rotate(0 440 130)">
+            <rect x="130" y="122" width="620" height="16" rx="8" fill="#B8C8DA" />
+            <circle cx="155" cy="130" r="9" fill="#F58220" />
+            <circle cx="725" cy="130" r="9" fill="#FF4545" />
+
+            <!-- Left Pan: Revenue & Investment (Orange) -->
+            <g id="left-pan" transform="rotate(0 155 130)">
+              <line x1="155" y1="130" x2="105" y2="270" stroke="#89A4C2" stroke-width="2" />
+              <line x1="155" y1="130" x2="205" y2="270" stroke="#89A4C2" stroke-width="2" />
+              <path d="M 80 270 Q 155 310, 230 270 Z" fill="#284361" stroke="#F58220" stroke-width="2.5" />
+              <rect x="115" y="218" width="80" height="52" rx="8" fill="#F58220" />
+              <text x="155" y="250" text-anchor="middle" fill="#07111F" font-family="Inter, sans-serif" font-weight="800" font-size="15">REVENUE</text>
+            </g>
+
+            <!-- Right Pan: Losses & Expenses (Crimson Red) -->
+            <g id="right-pan" transform="rotate(0 725 130)">
+              <line x1="725" y1="130" x2="675" y2="270" stroke="#89A4C2" stroke-width="2" />
+              <line x1="725" y1="130" x2="775" y2="270" stroke="#89A4C2" stroke-width="2" />
+              <path d="M 650 270 Q 725 310, 800 270 Z" fill="#3B1A24" stroke="#FF4545" stroke-width="2.5" />
+              <rect x="670" y="196" width="110" height="74" rx="8" fill="#FF4545" />
+              <text x="725" y="232" text-anchor="middle" fill="#F5F7FA" font-family="Inter, sans-serif" font-weight="800" font-size="16">LOSSES</text>
+              <text x="725" y="252" text-anchor="middle" fill="#FFD6D6" font-family="Inter, sans-serif" font-weight="700" font-size="12">&amp; COSTS</text>
+            </g>
+          </g>
+        </svg>
+
+        <div style="display: flex; justify-content: space-between; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 15px; color: #C2CDD9;">
+          <span>निवेश व आय पक्ष (BSNL)</span>
+          <span style="color: #FF7878; font-weight: 700;">नुकसान और खर्च पक्ष भारी ▼</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">वित्तीय दबाव संकेतक — राजस्व बनाम खर्च असंतुलन</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeOutCubic, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    const headerWrap = document.getElementById('header-wrap');
+    const scalePanel = document.getElementById('scale-panel');
+    const beamGroup = document.getElementById('beam-group');
+    const leftPan = document.getElementById('left-pan');
+    const rightPan = document.getElementById('right-pan');
+
+    const inds = [
+      { card: document.getElementById('c1'), fill: document.getElementById('f1'), target: 88, start: 1.0 },
+      { card: document.getElementById('c2'), fill: document.getElementById('f2'), target: 92, start: 1.9 },
+      { card: document.getElementById('c3'), fill: document.getElementById('f3'), target: 28, start: 2.8 },
+    ];
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+      applyReveal(scalePanel, seg(t, 0.6, 1.5), 20);
+
+      inds.forEach((ind) => {
+        applyReveal(ind.card, seg(t, ind.start, ind.start + 0.7), 18);
+        const fp = easeOutCubic(seg(t, ind.start + 0.5, ind.start + 2.2));
+        ind.fill.style.width = `${(fp * ind.target).toFixed(1)}%`;
+      });
+
+      // Gradually tilt balance scale towards loss side (+15.5 deg)
+      const tilt = lerp(0, 15.5, easeInOutCubic(seg(t, 2.2, 7.6)));
+      beamGroup.setAttribute('transform', `rotate(${tilt.toFixed(2)} 440 130)`);
+      leftPan.setAttribute('transform', `rotate(${(-tilt).toFixed(2)} 155 130)`);
+      rightPan.setAttribute('transform', `rotate(${(-tilt).toFixed(2)} 725 130)`);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

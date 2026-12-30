@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 06 – Historical Timeline 2000</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(245, 130, 32, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .top-year-wrap {
+      position: absolute;
+      top: 76px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 12;
+    }
+
+    .year-hero {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 132px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-shadow: 0 0 42px rgba(245, 130, 32, 0.45);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+    }
+
+    .year-sub {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 24px;
+      color: #C4D0DC;
+      margin-top: 8px;
+      opacity: 0;
+    }
+
+    .timeline-svg {
+      position: absolute;
+      left: 0;
+      top: 410px;
+      width: 1920px;
+      height: 140px;
+      z-index: 10;
+    }
+
+    .markers-row {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 530px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      z-index: 12;
+    }
+
+    .marker-card {
+      padding: 26px 24px;
+      text-align: center;
+      opacity: 0;
+      border-top: 3px solid var(--bsnl-orange);
+    }
+
+    .marker-icon {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 14px auto;
+      border-radius: 14px;
+      background: rgba(245, 130, 32, 0.16);
+      border: 1px solid rgba(245, 130, 32, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marker-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 21px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .marker-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 17px;
+      color: #C2CDD9;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="top-year-wrap">
+      <div class="en-kicker" id="kicker" style="color: var(--bsnl-orange); margin-bottom: 8px; opacity: 0;">
+        HISTORICAL TIMELINE · TELECOM FOUNDATION ERA
+      </div>
+      <div class="year-hero" id="year-hero">1990</div>
+      <div class="year-sub" id="year-sub">भारत के आधुनिक सरकारी दूरसंचार नेटवर्क की ऐतिहासिक शुरुआत</div>
+    </div>
+
+    <!-- Glowing Orange Horizontal Timeline -->
+    <svg class="timeline-svg" viewBox="0 0 1920 140">
+      <defs>
+        <filter id="t-glow" filterUnits="userSpaceOnUse" x="80" y="30" width="1760" height="80">
+          <feGaussianBlur stdDeviation="6" result="b" />
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <line x1="120" y1="68" x2="1800" y2="68" stroke="#25374B" stroke-width="4" stroke-linecap="round" />
+      <line id="tl-progress" x1="120" y1="68" x2="120" y2="68" stroke="#F58220" stroke-width="5" stroke-linecap="round" filter="url(#t-glow)" />
+      <g id="tl-dots">
+        <circle id="d1" cx="315" cy="68" r="10" fill="#FDBB30" stroke="#07111F" stroke-width="3" opacity="0" />
+        <circle id="d2" cx="745" cy="68" r="10" fill="#FDBB30" stroke="#07111F" stroke-width="3" opacity="0" />
+        <circle id="d3" cx="1175" cy="68" r="10" fill="#FDBB30" stroke="#07111F" stroke-width="3" opacity="0" />
+        <circle id="d4" cx="1605" cy="68" r="10" fill="#FDBB30" stroke="#07111F" stroke-width="3" opacity="0" />
+      </g>
+    </svg>
+
+    <!-- Four Historical Markers -->
+    <div class="markers-row">
+      <div class="doc-card marker-card" id="mk1">
+        <div class="marker-icon">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="10" width="32" height="28" rx="4" stroke="#F58220" stroke-width="2.5"/>
+            <path d="M16 18H32M16 25H32M16 32H24" stroke="#FDBB30" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="marker-title">Telephone Exchanges</div>
+        <div class="marker-hi">देशव्यापी टेलीफोन एक्सचेंज</div>
+      </div>
+
+      <div class="doc-card marker-card" id="mk2">
+        <div class="marker-icon">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <path d="M10 20C16 14 32 14 38 20L35 25H29L28 21H20L19 25H13L10 20Z" stroke="#F58220" stroke-width="2.4" stroke-linejoin="round"/>
+            <rect x="14" y="25" width="20" height="13" rx="3" stroke="#FDBB30" stroke-width="2.4"/>
+          </svg>
+        </div>
+        <div class="marker-title">Landline Connections</div>
+        <div class="marker-hi">घर-घर लैंडलाइन कनेक्शन</div>
+      </div>
+
+      <div class="doc-card marker-card" id="mk3">
+        <div class="marker-icon" id="mk3-ico"></div>
+        <div class="marker-title">Telecom Infrastructure</div>
+        <div class="marker-hi">विशाल टेलीकॉम इंफ्रास्ट्रक्चर</div>
+      </div>
+
+      <div class="doc-card marker-card" id="mk4">
+        <div class="marker-icon">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+            <rect x="17" y="8" width="14" height="32" rx="3" stroke="#F58220" stroke-width="2.5"/>
+            <rect x="20" y="13" width="8" height="10" rx="1" fill="#FDBB30" opacity="0.7"/>
+            <path d="M21 5V8" stroke="#FDBB30" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="marker-title">Early Mobile Network</div>
+        <div class="marker-hi">प्रारंभिक मोबाइल संचार</div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">ऐतिहासिक कालरेखा · वर्ष 2000</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, easeOutQuint, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('mk3-ico').innerHTML = ICONS.tower('#F58220', 34);
+
+    const kicker = document.getElementById('kicker');
+    const yearHero = document.getElementById('year-hero');
+    const yearSub = document.getElementById('year-sub');
+    const tlProgress = document.getElementById('tl-progress');
+
+    const dots = [
+      { dot: document.getElementById('d1'), card: document.getElementById('mk1'), start: 3.1 },
+      { dot: document.getElementById('d2'), card: document.getElementById('mk2'), start: 4.5 },
+      { dot: document.getElementById('d3'), card: document.getElementById('mk3'), start: 5.9 },
+      { dot: document.getElementById('d4'), card: document.getElementById('mk4'), start: 7.3 },
+    ];
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(kicker, seg(t, 0.2, 0.8), 12);
+
+      // Mechanical year counter 1985 -> 2000
+      const yp = easeOutQuint(seg(t, 0.4, 2.5));
+      yearHero.style.opacity = Math.min(1, seg(t, 0.35, 0.85)).toFixed(3);
+      yearHero.textContent = Math.round(lerp(1985, 2000, yp)).toString();
+      applyReveal(yearSub, seg(t, 1.8, 2.6), 14);
+
+      // Glowing orange horizontal timeline traveling left-to-right (2.6s -> 8.2s)
+      const tp = easeOutCubic(seg(t, 2.6, 8.2));
+      tlProgress.setAttribute('x2', lerp(120, 1800, tp).toFixed(1));
+
+      dots.forEach((item) => {
+        const dp = easeOutCubic(seg(t, item.start, item.start + 0.4));
+        item.dot.setAttribute('opacity', dp.toFixed(3));
+        applyReveal(item.card, seg(t, item.start + 0.2, item.start + 1.0), 20);
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

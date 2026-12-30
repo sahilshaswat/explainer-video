@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 05 – BSNL की चुनौतियां</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 69, 69, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .board-layer {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 52%;
+      will-change: transform, opacity;
+      z-index: 8;
+    }
+
+    .center-hub {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .prob-card {
+      position: absolute;
+      width: 390px;
+      padding: 24px 28px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(30, 42, 60, 0.94), rgba(16, 28, 44, 0.92));
+      border: 1px solid rgba(168, 179, 194, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.56);
+      opacity: 0;
+    }
+
+    .prob-card.red {
+      border-color: rgba(255, 69, 69, 0.65);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.56), 0 0 24px rgba(255, 69, 69, 0.16);
+    }
+
+    .prob-card.orange {
+      border-color: rgba(245, 130, 32, 0.65);
+    }
+
+    .prob-num {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .prob-title {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--text-primary);
+    }
+
+    .prob-sub {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 15px;
+      color: #C2CDD9;
+      margin-top: 6px;
+    }
+
+    /* Full-Screen Dark Navy Kinetic Question Climax */
+    .climax-layer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, #13243B 0%, #07111F 74%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 140px;
+      z-index: 18;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .q1 {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 74px;
+      color: var(--bsnl-yellow);
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+
+    .q2 {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1.28;
+      color: var(--text-primary);
+      max-width: 1220px;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="board-layer" id="board-layer">
+      <div style="position: absolute; top: 52px; left: 0; right: 0; text-align: center;">
+        <div class="en-kicker" style="color: var(--loss-red); margin-bottom: 6px;">
+          STRUCTURAL CHALLENGES · KEY BOTTLENECKS
+        </div>
+        <h1 class="hindi-heading" style="font-size: 46px;">BSNL की चार प्रमुख चुनौतियां</h1>
+      </div>
+
+      <svg viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px;">
+        <line id="c1" x1="960" y1="562" x2="570" y2="375" stroke="#FF4545" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7" />
+        <line id="c2" x1="960" y1="562" x2="1350" y2="375" stroke="#F58220" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7" />
+        <line id="c3" x1="960" y1="562" x2="570" y2="755" stroke="#FF4545" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7" />
+        <line id="c4" x1="960" y1="562" x2="1350" y2="755" stroke="#A8B3C2" stroke-width="2.2" stroke-dasharray="6 6" opacity="0.7" />
+      </svg>
+
+      <div class="center-hub" id="center-hub"></div>
+
+      <div class="prob-card red" id="p1" style="left: 185px; top: 280px;">
+        <div class="prob-num" style="color: var(--loss-red);">CHALLENGE 01</div>
+        <div class="prob-title">1. 4G की देरी</div>
+        <div class="prob-sub">जब पूरा बाज़ार 4G पर शिफ्ट हुआ, BSNL पीछे रह गई</div>
+      </div>
+
+      <div class="prob-card orange" id="p2" style="right: 185px; top: 280px;">
+        <div class="prob-num" style="color: var(--bsnl-orange);">CHALLENGE 02</div>
+        <div class="prob-title">2. बढ़ता खर्च</div>
+        <div class="prob-sub">भारी संचालन और कर्मचारी लागत का दबाव</div>
+      </div>
+
+      <div class="prob-card red" id="p3" style="left: 185px; top: 690px;">
+        <div class="prob-num" style="color: var(--loss-red);">CHALLENGE 03</div>
+        <div class="prob-title">3. कमजोर वित्तीय स्थिति</div>
+        <div class="prob-sub">लगातार घाटे से नए निवेश की क्षमता सीमित</div>
+      </div>
+
+      <div class="prob-card" id="p4" style="right: 185px; top: 690px;">
+        <div class="prob-num" style="color: var(--text-secondary);">CHALLENGE 04</div>
+        <div class="prob-title">4. तेज प्रतिस्पर्धा</div>
+        <div class="prob-sub">निजी टेलीकॉम कंपनियों की आक्रामक रणनीति</div>
+      </div>
+    </div>
+
+    <!-- Climax Kinetic Question Screen -->
+    <div class="climax-layer" id="climax-layer">
+      <div class="q1" id="q1">लेकिन आखिर क्यों?</div>
+      <div class="q2" id="q2">BSNL के पास सब कुछ था... फिर भी हार कैसे गई?</div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">BSNL संकट के मुख्य कारण और निर्णायक सवाल</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { bsnlIdentityBadge } from '../components/icons.js';
+    import { seg, easeOutCubic, easeOutBack, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('center-hub').innerHTML = bsnlIdentityBadge({ width: 250 });
+
+    const boardLayer = document.getElementById('board-layer');
+    const centerHub = document.getElementById('center-hub');
+    const climaxLayer = document.getElementById('climax-layer');
+    const q1 = document.getElementById('q1');
+    const q2 = document.getElementById('q2');
+
+    const probs = [
+      { card: document.getElementById('p1'), line: document.getElementById('c1'), start: 1.4 },
+      { card: document.getElementById('p2'), line: document.getElementById('c2'), start: 2.5 },
+      { card: document.getElementById('p3'), line: document.getElementById('c3'), start: 3.6 },
+      { card: document.getElementById('p4'), line: document.getElementById('c4'), start: 4.7 },
+    ];
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      // 0.0 - 7.0s: Problem board
+      const hp = easeOutBack(seg(t, 0.3, 1.1), 1.1);
+      centerHub.style.opacity = Math.min(1, seg(t, 0.3, 0.8)).toFixed(3);
+      centerHub.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.0, hp).toFixed(4)})`;
+
+      probs.forEach((pr) => {
+        const lp = easeOutCubic(seg(t, pr.start, pr.start + 0.5));
+        pr.line.style.opacity = (lp * 0.7).toFixed(3);
+        applyReveal(pr.card, seg(t, pr.start + 0.15, pr.start + 0.85), 22);
+      });
+
+      // 6.6 - 7.6s: Cinematic zoom transition to dark navy climax
+      const transP = easeInOutCubic(seg(t, 6.6, 7.6));
+      boardLayer.style.opacity = (1 - transP).toFixed(3);
+      boardLayer.style.transform = `scale(${lerp(1.0, 1.16, transP).toFixed(4)})`;
+
+      climaxLayer.style.opacity = transP.toFixed(3);
+
+      // 7.4 - 12.0s: Kinetic Typography Reveal
+      applyReveal(q1, seg(t, 7.3, 8.2), 28);
+      applyReveal(q2, seg(t, 8.8, 9.8), 28);
+      const qZoom = lerp(0.98, 1.04, easeInOutCubic(seg(t, 7.5, 12.0)));
+      q2.style.transform = `scale(${qZoom.toFixed(4)})`;
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

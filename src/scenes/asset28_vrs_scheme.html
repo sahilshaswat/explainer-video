@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 60px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 62px;
+    color: var(--text-primary);
+    margin-top: 8px;
+  }
+
+  .sub {
+    font-family: var(--font-hi-sub);
+    font-size: 30px;
+    color: var(--bsnl-yellow);
+    margin-top: 6px;
+  }
+
+  .main-grid {
+    width: 1640px;
+    height: 670px;
+    display: grid;
+    grid-template-columns: 1120px 470px;
+    gap: 50px;
+    align-items: center;
+    z-index: 4;
+  }
+
+  .office-card {
+    height: 640px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.98) 100%);
+    opacity: 0;
+  }
+
+  .status-card {
+    height: 640px;
+    padding: 44px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(155deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.98) 100%);
+    opacity: 0;
+  }
+
+  .meter-title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--text-primary);
+    margin-top: 10px;
+  }
+
+  .meter-hi {
+    font-family: var(--font-hi-sub);
+    font-size: 22px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  .blocks-wrap {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 30px;
+    border-radius: 15px;
+    background: rgba(168, 179, 194, 0.14);
+    border: 1px solid rgba(168, 179, 194, 0.25);
+    overflow: hidden;
+    padding: 4px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 92%;
+    border-radius: 11px;
+    background: linear-gradient(90deg, var(--bsnl-orange), var(--bsnl-yellow));
+  }
+
+  .sil-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .sil-dot {
+    height: 34px;
+    border-radius: 8px;
+    background: rgba(245, 130, 32, 0.85);
+    border: 1px solid rgba(253, 187, 48, 0.6);
+  }
+
+  .impact-box {
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: rgba(245, 130, 32, 0.12);
+    border: 1px solid rgba(245, 130, 32, 0.42);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker">2019 RESTRUCTURING • WORKFORCE TRANSITION</div>
+      <h1 class="title">Voluntary Retirement Scheme</h1>
+      <div class="sub">स्वैच्छिक सेवानिवृत्ति योजना — संचालन खर्च कम करने का बड़ा कदम</div>
+    </div>
+
+    <div class="main-grid">
+      <div class="doc-card office-card" id="officeCard">
+        <svg viewBox="0 0 1060 580" width="100%" height="100%">
+          <defs>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#223B5B"/>
+              <stop offset="100%" stop-color="#13243A"/>
+            </linearGradient>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2C4A70"/>
+              <stop offset="100%" stop-color="#182C46"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Isometric Floor Platform -->
+          <polygon points="530,90 980,295 530,505 80,295" fill="url(#floorGrad)" stroke="#3D608A" stroke-width="2.5" />
+          <polygon points="80,295 530,505 530,528 80,318" fill="#0E1B2D" />
+          <polygon points="980,295 530,505 530,528 980,318" fill="#172A44" />
+
+          <!-- Isometric Back Walls -->
+          <polygon points="530,90 80,295 80,190 530,-15" fill="url(#wallGrad)" opacity="0.65" />
+          <polygon points="530,90 980,295 980,190 530,-15" fill="#1D3350" opacity="0.72" />
+
+          <!-- Floor Grid Lines -->
+          <g stroke="rgba(168,179,194,0.14)" stroke-width="1">
+            <line x1="230" y1="227" x2="680" y2="437" />
+            <line x1="380" y1="158" x2="830" y2="368" />
+            <line x1="230" y1="363" x2="680" y2="158" />
+            <line x1="380" y1="437" x2="830" y2="227" />
+          </g>
+
+          <!-- Desks -->
+          <g>
+            <!-- Desk 1 -->
+            <polygon points="240,290 320,253 375,279 295,316" fill="#2A4668" stroke="#5379A8" stroke-width="1.5"/>
+            <polygon points="240,290 295,316 295,332 240,306" fill="#192C44"/>
+            <!-- Desk 2 -->
+            <polygon points="365,232 445,195 500,221 420,258" fill="#2A4668" stroke="#5379A8" stroke-width="1.5"/>
+            <polygon points="365,232 420,258 420,274 365,248" fill="#192C44"/>
+            <!-- HR / VRS Desk -->
+            <polygon points="500,265 595,222 655,250 560,293" fill="#3C322A" stroke="#F58220" stroke-width="2"/>
+            <polygon points="500,265 560,293 560,312 500,284" fill="#261F1A"/>
+            <rect x="556" y="210" width="44" height="24" rx="4" fill="#F58220" />
+            <text x="578" y="227" text-anchor="middle" font-family="Inter" font-weight="800" font-size="13" fill="#07111F">VRS</text>
+          </g>
+
+          <!-- Exit Doorway on right wall -->
+          <g id="exitDoor">
+            <polygon points="825,225 895,257 895,148 825,116" fill="#07111F" stroke="#FDBB30" stroke-width="2.5" />
+            <polygon points="825,225 860,241 860,132 825,116" fill="rgba(245,130,32,0.22)" />
+            <rect x="832" y="92" width="56" height="22" rx="4" fill="#F58220" />
+            <text x="860" y="108" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="#07111F">EXIT</text>
+          </g>
+
+          <!-- Walking Path Guide -->
+          <path d="M 320 330 L 555 298 L 845 228" fill="none" stroke="rgba(253,187,48,0.45)" stroke-width="2.5" stroke-dasharray="8 8" />
+
+          <!-- Stationary Staff (Remain) -->
+          <g transform="translate(275,260)">
+            <ellipse cx="0" cy="40" rx="14" ry="7" fill="rgba(0,0,0,0.4)"/>
+            <rect x="-8" y="8" width="16" height="30" rx="6" fill="#5D84B2"/>
+            <circle cx="0" cy="-2" r="9" fill="#C7D7EB"/>
+          </g>
+          <g transform="translate(405,205)">
+            <ellipse cx="0" cy="40" rx="14" ry="7" fill="rgba(0,0,0,0.4)"/>
+            <rect x="-8" y="8" width="16" height="30" rx="6" fill="#5D84B2"/>
+            <circle cx="0" cy="-2" r="9" fill="#C7D7EB"/>
+          </g>
+
+          <!-- Departing Employees with VRS Documents -->
+          <g id="emp1">
+            <ellipse cx="0" cy="42" rx="15" ry="7" fill="rgba(0,0,0,0.45)"/>
+            <rect x="-9" y="8" width="18" height="32" rx="7" fill="#F58220"/>
+            <circle cx="0" cy="-3" r="9.5" fill="#F5F7FA"/>
+            <rect id="doc1" x="10" y="12" width="14" height="17" rx="2" fill="#FDBB30" stroke="#07111F" stroke-width="1" opacity="0"/>
+          </g>
+          <g id="emp2">
+            <ellipse cx="0" cy="42" rx="15" ry="7" fill="rgba(0,0,0,0.45)"/>
+            <rect x="-9" y="8" width="18" height="32" rx="7" fill="#E86E10"/>
+            <circle cx="0" cy="-3" r="9.5" fill="#F5F7FA"/>
+            <rect id="doc2" x="10" y="12" width="14" height="17" rx="2" fill="#FDBB30" stroke="#07111F" stroke-width="1" opacity="0"/>
+          </g>
+          <g id="emp3">
+            <ellipse cx="0" cy="42" rx="15" ry="7" fill="rgba(0,0,0,0.45)"/>
+            <rect x="-9" y="8" width="18" height="32" rx="7" fill="#F58220"/>
+            <circle cx="0" cy="-3" r="9.5" fill="#F5F7FA"/>
+            <rect id="doc3" x="10" y="12" width="14" height="17" rx="2" fill="#FDBB30" stroke="#07111F" stroke-width="1" opacity="0"/>
+          </g>
+          <g id="emp4">
+            <ellipse cx="0" cy="42" rx="15" ry="7" fill="rgba(0,0,0,0.45)"/>
+            <rect x="-9" y="8" width="18" height="32" rx="7" fill="#FDBB30"/>
+            <circle cx="0" cy="-3" r="9.5" fill="#F5F7FA"/>
+            <rect id="doc4" x="10" y="12" width="14" height="17" rx="2" fill="#FFFFFF" stroke="#07111F" stroke-width="1" opacity="0"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="doc-card status-card" id="statusCard">
+        <div>
+          <div class="en-kicker">SYMBOLIC WORKFORCE INDICATOR</div>
+          <div class="meter-title">Headcount & Payroll Load</div>
+          <div class="meter-hi">कर्मचारी संख्या और वेतन भार में कमी</div>
+        </div>
+
+        <div class="blocks-wrap">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-en); font-size:17px; color:#A8B3C2;">
+            <span>ACTIVE WORKFORCE RATIO</span>
+            <span id="statusTag" style="color:#FDBB30; font-weight:700;">HIGH OVERHEAD</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="headcountBar"></div>
+          </div>
+
+          <div class="sil-grid" id="silGrid"></div>
+        </div>
+
+        <div class="impact-box">
+          <div style="font-family:var(--font-en); font-weight:800; font-size:20px; color:#FDBB30;">OBJECTIVE</div>
+          <div style="font-family:var(--font-hi-sub); font-size:21px; color:#F5F7FA; margin-top:6px; line-height:1.4;">
+            लगातार बढ़ते कर्मचारी खर्च को नियंत्रित कर कंपनी को टिकाऊ बनाना
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote">BSNL Restructuring • Symbolic Workforce Transition Visualization</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const officeCard = document.getElementById('officeCard');
+  const statusCard = document.getElementById('statusCard');
+  const headcountBar = document.getElementById('headcountBar');
+  const statusTag = document.getElementById('statusTag');
+  const footerNote = document.getElementById('footerNote');
+
+  const silGrid = document.getElementById('silGrid');
+  const dots = [];
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('div');
+    d.className = 'sil-dot';
+    silGrid.appendChild(d);
+    dots.push(d);
+  }
+
+  const emps = [
+    { el: document.getElementById('emp1'), doc: document.getElementById('doc1'), start: [305, 325], hr: [545, 285], exit: [835, 215], t0: 2.0 },
+    { el: document.getElementById('emp2'), doc: document.getElementById('doc2'), start: [415, 280], hr: [565, 295], exit: [840, 218], t0: 3.3 },
+    { el: document.getElementById('emp3'), doc: document.getElementById('doc3'), start: [240, 355], hr: [550, 290], exit: [835, 215], t0: 4.6 },
+    { el: document.getElementById('emp4'), doc: document.getElementById('doc4'), start: [470, 340], hr: [570, 288], exit: [842, 216], t0: 5.9 },
+  ];
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 11.5)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 1.0), 20);
+    applyReveal(officeCard, seg(t, 0.5, 1.5), 24);
+    applyReveal(statusCard, seg(t, 0.8, 1.8), 24);
+
+    emps.forEach((e) => {
+      const pWalk1 = easeInOutCubic(seg(t, e.t0, e.t0 + 2.0));
+      const pWalk2 = easeInOutCubic(seg(t, e.t0 + 2.3, e.t0 + 4.8));
+      let x, y;
+      if (t < e.t0 + 2.3) {
+        x = lerp(e.start[0], e.hr[0], pWalk1);
+        y = lerp(e.start[1], e.hr[1], pWalk1);
+      } else {
+        x = lerp(e.hr[0], e.exit[0], pWalk2);
+        y = lerp(e.hr[1], e.exit[1], pWalk2);
+      }
+      const bob = (pWalk1 > 0 && pWalk1 < 1) || (pWalk2 > 0 && pWalk2 < 1) ? Math.abs(Math.sin(t * 10)) * -4 : 0;
+      const op = 1 - seg(t, e.t0 + 4.3, e.t0 + 4.9);
+      e.el.setAttribute('transform', `translate(${x.toFixed(1)}, ${(y + bob).toFixed(1)})`);
+      e.el.setAttribute('opacity', op.toFixed(3));
+      e.doc.setAttribute('opacity', seg(t, e.t0 + 1.9, e.t0 + 2.3).toFixed(3));
+    });
+
+    // Headcount bar & symbolic dots decrease between 2.8s and 10.2s
+    const drop = easeInOutCubic(seg(t, 2.8, 10.2));
+    const widthPct = lerp(94, 46, drop);
+    headcountBar.style.width = `${widthPct.toFixed(1)}%`;
+    headcountBar.style.background = drop > 0.55
+      ? 'linear-gradient(90deg, #20D68A, #00D4FF)'
+      : 'linear-gradient(90deg, #F58220, #FDBB30)';
+
+    statusTag.textContent = drop > 0.55 ? 'REDUCED COST LOAD' : 'HIGH OVERHEAD';
+    statusTag.style.color = drop > 0.55 ? '#20D68A' : '#FDBB30';
+
+    const activeDots = Math.round(lerp(24, 11, drop));
+    dots.forEach((d, idx) => {
+      if (idx < activeDots) {
+        d.style.opacity = '1';
+        d.style.background = drop > 0.55 ? 'rgba(32, 214, 138, 0.85)' : 'rgba(245, 130, 32, 0.85)';
+        d.style.borderColor = drop > 0.55 ? 'rgba(32, 214, 138, 0.7)' : 'rgba(253, 187, 48, 0.6)';
+      } else {
+        d.style.opacity = '0.18';
+        d.style.background = 'rgba(168, 179, 194, 0.2)';
+        d.style.borderColor = 'rgba(168, 179, 194, 0.25)';
+      }
+    });
+
+    footerNote.style.opacity = seg(t, 1.2, 2.0).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

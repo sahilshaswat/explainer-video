@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 64px 110px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-block {
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .hero-amount {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 122px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    text-shadow: 0 6px 34px rgba(32, 214, 138, 0.28);
+    margin: 12px 0 10px;
+  }
+
+  .hero-amount span {
+    color: var(--positive);
+    font-size: 60px;
+    letter-spacing: 0.08em;
+    margin-left: 16px;
+  }
+
+  .hero-sub {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 34px;
+    color: var(--bsnl-yellow);
+  }
+
+  .flow-card {
+    width: 1580px;
+    height: 500px;
+    padding: 20px;
+    background: linear-gradient(160deg, rgba(24, 43, 66, 0.94) 0%, rgba(14, 27, 44, 0.98) 100%);
+    border: 1.5px solid rgba(32, 214, 138, 0.35);
+    position: relative;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="hero-block" id="heroBlock">
+      <div class="en-kicker" style="color: #20D68A;">ADDITIONAL CAPITAL SUPPORT • 2025</div>
+      <div class="hero-amount" id="amountText">₹0<span>CRORE</span></div>
+      <div class="hero-sub">2025 – 4G Network Expansion Support</div>
+    </div>
+
+    <div class="doc-card flow-card" id="flowCard">
+      <svg viewBox="0 0 1540 460" width="100%" height="100%">
+        <defs>
+          <filter id="greenGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1540" height="460">
+            <feGaussianBlur stdDeviation="5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Capital Infusion Source Card (Left) -->
+        <g id="capHub" opacity="0">
+          <rect x="75" y="130" width="270" height="200" rx="22" fill="#132840" stroke="#20D68A" stroke-width="2.5"/>
+          <circle cx="210" cy="195" r="32" fill="rgba(32,214,138,0.16)" stroke="#20D68A" stroke-width="2"/>
+          <text x="210" y="206" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="#20D68A">₹</text>
+          <text x="210" y="260" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#F5F7FA">CAPEX INFUSION</text>
+          <text x="210" y="288" text-anchor="middle" font-family="Inter" font-weight="600" font-size="16" fill="#A8B3C2">4G Tower & Coverage Expansion</text>
+        </g>
+
+        <!-- Flow Guides -->
+        <path d="M 345 185 C 580 120 820 150 1180 215" fill="none" stroke="rgba(245,130,32,0.28)" stroke-width="2.5" stroke-dasharray="8 8"/>
+        <path d="M 345 230 L 1180 230" fill="none" stroke="rgba(32,214,138,0.35)" stroke-width="3"/>
+        <path d="M 345 275 C 580 340 820 310 1180 245" fill="none" stroke="rgba(245,130,32,0.28)" stroke-width="2.5" stroke-dasharray="8 8"/>
+
+        <!-- Animated Investment Particles -->
+        <g id="particlesGroup"></g>
+
+        <!-- Right Telecom Tower (Illuminating progressively) -->
+        <g id="towerGroup" opacity="0">
+          <circle id="towerHalo" cx="1270" cy="210" r="145" fill="rgba(32, 214, 138, 0.0)" />
+          <ellipse cx="1270" cy="405" rx="95" ry="20" fill="rgba(245, 130, 32, 0.16)" />
+          <polygon id="towerFrame" points="1210,395 1270,62 1330,395" fill="none" stroke="#859CB8" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="1225" y1="315" x2="1315" y2="315" stroke="#859CB8" stroke-width="2.5"/>
+          <line x1="1237" y1="245" x2="1303" y2="245" stroke="#859CB8" stroke-width="2.5"/>
+          <line x1="1249" y1="175" x2="1291" y2="175" stroke="#859CB8" stroke-width="2.5"/>
+          <line x1="1217" y1="382" x2="1309" y2="315" stroke="#6B83A1" stroke-width="2"/>
+          <line x1="1323" y1="382" x2="1231" y2="315" stroke="#6B83A1" stroke-width="2"/>
+          <circle id="towerLight" cx="1270" cy="56" r="10" fill="#F58220" filter="url(#greenGlow)"/>
+          <path id="sig1" d="M 1236 42 a 40 40 0 0 1 68 0" fill="none" stroke="#20D68A" stroke-width="3.5" opacity="0"/>
+          <path id="sig2" d="M 1212 22 a 68 68 0 0 1 116 0" fill="none" stroke="#F58220" stroke-width="3.5" opacity="0"/>
+          <text x="1270" y="438" text-anchor="middle" font-family="Inter" font-weight="800" font-size="20" fill="#F5F7FA">ILLUMINATED 4G SITE</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="source-footer" id="footerNote">2025 Network Support • ₹6,982 Crore Additional 4G Infrastructure Funding</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutQuint, lerp, formatIndianNumber, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 10.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const heroBlock = document.getElementById('heroBlock');
+  const amountText = document.getElementById('amountText');
+  const flowCard = document.getElementById('flowCard');
+  const capHub = document.getElementById('capHub');
+  const towerGroup = document.getElementById('towerGroup');
+  const towerHalo = document.getElementById('towerHalo');
+  const towerFrame = document.getElementById('towerFrame');
+  const sig1 = document.getElementById('sig1');
+  const sig2 = document.getElementById('sig2');
+  const particlesGroup = document.getElementById('particlesGroup');
+  const footerNote = document.getElementById('footerNote');
+
+  const particles = [];
+  for (let i = 0; i < 18; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', i % 3 === 0 ? '7' : '5');
+    c.setAttribute('fill', i % 2 === 0 ? '#20D68A' : '#F58220');
+    c.setAttribute('opacity', '0');
+    particlesGroup.appendChild(c);
+    particles.push({ el: c, lane: (i % 3) - 1, offset: i / 18 });
+  }
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 9.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(heroBlock, seg(t, 0.15, 1.0), 22);
+    applyReveal(flowCard, seg(t, 0.5, 1.4), 24);
+
+    const cnt = easeOutQuint(seg(t, 0.6, 4.0));
+    amountText.innerHTML = `₹${formatIndianNumber(Math.round(cnt * 6982))}<span>CRORE</span>`;
+
+    capHub.setAttribute('opacity', seg(t, 1.0, 1.8).toFixed(3));
+    towerGroup.setAttribute('opacity', seg(t, 1.2, 2.0).toFixed(3));
+
+    const pFlow = seg(t, 1.8, 2.6);
+    particles.forEach((p) => {
+      if (pFlow <= 0) return;
+      const u = ((t - 1.8) * 0.55 + p.offset) % 1;
+      const x = lerp(350, 1185, u);
+      const curve = Math.sin(u * Math.PI) * 52 * p.lane;
+      const y = 230 + curve;
+      p.el.setAttribute('cx', x.toFixed(1));
+      p.el.setAttribute('cy', y.toFixed(1));
+      p.el.setAttribute('opacity', (pFlow * Math.sin(u * Math.PI)).toFixed(3));
+    });
+
+    // Tower illuminates smoothly as investment arrives (3.6 -> 7.5s)
+    const illum = easeOutCubic(seg(t, 3.6, 7.5));
+    towerHalo.setAttribute('fill', `rgba(32, 214, 138, ${(illum * 0.16).toFixed(3)})`);
+    towerFrame.setAttribute('stroke', illum > 0.5 ? '#20D68A' : '#F58220');
+    sig1.setAttribute('opacity', seg(t, 4.8, 5.8).toFixed(3));
+    sig2.setAttribute('opacity', seg(t, 5.6, 6.6).toFixed(3));
+
+    footerNote.style.opacity = seg(t, 1.0, 1.8).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 60px 105px 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .title {
+    font-size: 62px;
+    margin-top: 8px;
+  }
+
+  .split-grid {
+    width: 1620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 54px;
+    z-index: 4;
+  }
+
+  .side-col {
+    padding: 38px 40px;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.98) 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    opacity: 0;
+  }
+
+  .side-col.bsnl {
+    border: 1.5px solid rgba(245, 130, 32, 0.55);
+    border-top: 6px solid #F58220;
+  }
+
+  .side-col.jio {
+    border: 1.5px solid rgba(0, 212, 255, 0.55);
+    border-top: 6px solid #00D4FF;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(168, 179, 194, 0.2);
+  }
+
+  .brand-name {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 42px;
+  }
+
+  .brand-pill {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cmp-row {
+    padding: 26px 28px;
+    border-radius: 16px;
+    background: rgba(11, 22, 37, 0.72);
+    border: 1px solid rgba(168, 179, 194, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    opacity: 0;
+  }
+
+  .row-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 20px;
+  }
+
+  .row-title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--text-primary);
+  }
+
+  .row-hi {
+    font-family: var(--font-hi-sub);
+    font-size: 21px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker">STRATEGIC CONTRAST • BSNL vs JIO</div>
+      <h1 class="hindi-heading title">रणनीति और समय का निर्णायक अंतर</h1>
+    </div>
+
+    <div class="split-grid">
+      <div class="side-col bsnl" id="leftCol">
+        <div class="brand-row">
+          <div class="brand-name" style="color: #F58220;">BSNL</div>
+          <div class="brand-pill" style="background: rgba(245,130,32,0.16); color: #FDBB30; border: 1px solid #F58220;">PUBLIC TELECOM</div>
+        </div>
+
+        <div class="cmp-row" id="b1">
+          <div class="row-num" style="background: rgba(245,130,32,0.16); color:#F58220;">01</div>
+          <div>
+            <div class="row-title">Legacy Infrastructure</div>
+            <div class="row-hi">2G/3G व लैंडलाइन आधारित पुराना नेटवर्क</div>
+          </div>
+        </div>
+
+        <div class="cmp-row" id="b2">
+          <div class="row-num" style="background: rgba(245,130,32,0.16); color:#F58220;">02</div>
+          <div>
+            <div class="row-title">Delayed Transition</div>
+            <div class="row-hi">4G अपग्रेड और नीतिगत निर्णयों में देरी</div>
+          </div>
+        </div>
+
+        <div class="cmp-row" id="b3">
+          <div class="row-num" style="background: rgba(245,130,32,0.16); color:#F58220;">03</div>
+          <div>
+            <div class="row-title">Revival Efforts</div>
+            <div class="row-hi">पुनरुद्धार पैकेज व स्वदेशी 4G से वापसी की कोशिश</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col jio" id="rightCol">
+        <div class="brand-row">
+          <div class="brand-name" style="color: #00D4FF;">Jio</div>
+          <div class="brand-pill" style="background: rgba(0,212,255,0.16); color: #00D4FF; border: 1px solid #00D4FF;">DIGITAL CHALLENGER</div>
+        </div>
+
+        <div class="cmp-row" id="j1">
+          <div class="row-num" style="background: rgba(0,212,255,0.16); color:#00D4FF;">01</div>
+          <div>
+            <div class="row-title">4G-first Strategy</div>
+            <div class="row-hi">शुरुआत से ही ऑल-IP आधुनिक 4G ढांचा</div>
+          </div>
+        </div>
+
+        <div class="cmp-row" id="j2">
+          <div class="row-num" style="background: rgba(0,212,255,0.16); color:#00D4FF;">02</div>
+          <div>
+            <div class="row-title">Early 4G Expansion</div>
+            <div class="row-hi">सही समय पर तेज़ देशव्यापी विस्तार</div>
+          </div>
+        </div>
+
+        <div class="cmp-row" id="j3">
+          <div class="row-num" style="background: rgba(0,212,255,0.16); color:#00D4FF;">03</div>
+          <div>
+            <div class="row-title">Aggressive Competition</div>
+            <div class="row-hi">सस्ते डेटा और आक्रामक बाज़ार रणनीति</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote">Strategic Comparison • Timing, Architecture & Competitive Execution</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 10.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const leftCol = document.getElementById('leftCol');
+  const rightCol = document.getElementById('rightCol');
+  const bRows = [document.getElementById('b1'), document.getElementById('b2'), document.getElementById('b3')];
+  const jRows = [document.getElementById('j1'), document.getElementById('j2'), document.getElementById('j3')];
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.02, easeOutCubic(seg(t, 0.0, 9.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 0.9), 20);
+    applyReveal(leftCol, seg(t, 0.45, 1.3), 24);
+    applyReveal(rightCol, seg(t, 0.65, 1.5), 24);
+
+    const rowStarts = [1.8, 3.8, 5.8];
+    rowStarts.forEach((s, idx) => {
+      applyReveal(bRows[idx], seg(t, s, s + 0.9), 18);
+      applyReveal(jRows[idx], seg(t, s + 0.45, s + 1.35), 18);
+    });
+
+    footerNote.style.opacity = seg(t, 1.0, 1.8).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

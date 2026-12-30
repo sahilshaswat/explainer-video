@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 01 – India Telecom Network Reveal</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 52% 48%, rgba(245, 130, 32, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 54% 46%, #182C46 0%, #0E1C2F 55%, #07111F 100%);
+    }
+
+    #world-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 54% 50%;
+      will-change: transform;
+    }
+
+    .tower-bg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-34%, -52%);
+      opacity: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 790px;
+      height: 869px;
+      transform: translate(-24%, -50%);
+      z-index: 5;
+    }
+
+    .title-overlay {
+      position: absolute;
+      left: 88px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 620px;
+      z-index: 16;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--bsnl-orange);
+      margin-bottom: 16px;
+      opacity: 0;
+    }
+
+    .kicker .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bsnl-orange);
+      box-shadow: 0 0 14px rgba(245, 130, 32, 0.9);
+    }
+
+    .hero-quote {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 92px;
+      line-height: 1.08;
+      color: var(--text-primary);
+      text-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+    }
+
+    .sub-line {
+      margin-top: 18px;
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 24px;
+      color: #C4D0DC;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div id="world-cam">
+      <!-- Subtle Telecom Tower Silhouette Behind Map -->
+      <svg class="tower-bg" id="tower-bg" width="540" height="780" viewBox="0 0 540 780" fill="none">
+        <defs>
+          <linearGradient id="twr-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F58220" stop-opacity="0.34" />
+            <stop offset="45%" stop-color="#567EA8" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#1A2E46" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <path d="M270 40 L180 760 M270 40 L360 760" stroke="url(#twr-grad)" stroke-width="5"/>
+        <path d="M242 220 H298 M224 340 H316 M206 460 H334 M188 580 H352 M242 220 L316 340 M298 220 L224 340 M224 340 L334 460 M316 340 L206 460 M206 460 L352 580 M334 460 L188 580" stroke="url(#twr-grad)" stroke-width="2.5"/>
+        <rect x="255" y="65" width="30" height="46" rx="4" fill="#F58220" opacity="0.25"/>
+        <circle cx="270" cy="40" r="8" fill="#F58220" opacity="0.55"/>
+      </svg>
+
+      <!-- Accurate India Geographical Map + Telecom Network -->
+      <div class="map-wrap">
+        <svg id="india-svg" viewBox="0 0 800 880" width="100%" height="100%" style="overflow: visible;">
+          <defs>
+            <radialGradient id="pulse-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F58220" stop-opacity="0.55" />
+              <stop offset="60%" stop-color="#F58220" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#F58220" stop-opacity="0" />
+            </radialGradient>
+            <filter id="glow-orange" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Initial Orange Signal Pulse -->
+          <g id="init-pulse">
+            <circle id="pulse-core" cx="320" cy="410" r="18" fill="url(#pulse-grad)" />
+            <circle id="pulse-ring1" cx="320" cy="410" r="24" fill="none" stroke="#F58220" stroke-width="2.5" opacity="0" />
+            <circle id="pulse-ring2" cx="320" cy="410" r="24" fill="none" stroke="#FDBB30" stroke-width="1.6" opacity="0" />
+          </g>
+
+          <!-- India States Group -->
+          <g id="states-fill" opacity="0"></g>
+          <g id="states-stroke" opacity="0"></g>
+
+          <!-- Animated Telecom Links & Particles -->
+          <g id="links-layer"></g>
+          <g id="particles-layer"></g>
+          <g id="nodes-layer"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <!-- Opening Narrative Typography -->
+    <div class="title-overlay">
+      <div class="kicker en-kicker" id="kicker">
+        <span class="dot"></span>
+        BSNL · THE FALL OF A TELECOM GIANT
+      </div>
+      <div class="hero-quote" id="hero-quote">एक समय था...</div>
+      <div class="sub-line" id="sub-line">जब पूरे भारत की टेलीकॉम रीढ़ सिर्फ एक नाम से जानी जाती थी</div>
+    </div>
+
+    <div class="source-footer">
+      <div class="source-text">भारतीय दूरसंचार नेटवर्क · राष्ट्रीय बैकबोन</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { INDIA_STATES, INDIA_CITIES } from '../components/indiaMapData.js';
+    import { clamp01, seg, easeOutCubic, easeOutQuint, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    const statesFillG = document.getElementById('states-fill');
+    const statesStrokeG = document.getElementById('states-stroke');
+    const linksG = document.getElementById('links-layer');
+    const particlesG = document.getElementById('particles-layer');
+    const nodesG = document.getElementById('nodes-layer');
+
+    const ns = 'http://www.w3.org/2000/svg';
+
+    // Build accurate India state fills + outline strokes
+    INDIA_STATES.forEach((st) => {
+      const pFill = document.createElementNS(ns, 'path');
+      pFill.setAttribute('d', st.d);
+      pFill.setAttribute('fill', '#193250');
+      pFill.setAttribute('stroke', '#2D4F76');
+      pFill.setAttribute('stroke-width', '1');
+      pFill.setAttribute('stroke-linejoin', 'round');
+      statesFillG.appendChild(pFill);
+
+      const pStroke = document.createElementNS(ns, 'path');
+      pStroke.setAttribute('d', st.d);
+      pStroke.setAttribute('fill', 'none');
+      pStroke.setAttribute('stroke', '#F58220');
+      pStroke.setAttribute('stroke-width', '1.4');
+      pStroke.setAttribute('stroke-opacity', '0.55');
+      pStroke.setAttribute('stroke-linejoin', 'round');
+      statesStrokeG.appendChild(pStroke);
+    });
+
+    // Major Network Nodes across India
+    const nodeNames = [
+      'Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'Bengaluru',
+      'Hyderabad', 'Ahmedabad', 'Jaipur', 'Lucknow', 'Patna',
+      'Guwahati', 'Srinagar', 'Bhopal', 'Bhubaneswar', 'Kochi', 'Nagpur'
+    ];
+
+    const connections = [
+      ['Delhi', 'Jaipur'], ['Delhi', 'Lucknow'], ['Delhi', 'Srinagar'], ['Delhi', 'Bhopal'],
+      ['Jaipur', 'Ahmedabad'], ['Ahmedabad', 'Mumbai'], ['Mumbai', 'Nagpur'], ['Mumbai', 'Bengaluru'],
+      ['Nagpur', 'Bhopal'], ['Nagpur', 'Hyderabad'], ['Lucknow', 'Patna'], ['Patna', 'Kolkata'],
+      ['Kolkata', 'Guwahati'], ['Kolkata', 'Bhubaneswar'], ['Bhubaneswar', 'Hyderabad'],
+      ['Hyderabad', 'Bengaluru'], ['Hyderabad', 'Chennai'], ['Bengaluru', 'Chennai'], ['Bengaluru', 'Kochi']
+    ];
+
+    const linkObjs = connections.map(([a, b], idx) => {
+      const ca = INDIA_CITIES[a];
+      const cb = INDIA_CITIES[b];
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', ca.x);
+      line.setAttribute('y1', ca.y);
+      line.setAttribute('x2', cb.x);
+      line.setAttribute('y2', cb.y);
+      line.setAttribute('stroke', '#F58220');
+      line.setAttribute('stroke-width', '1.8');
+      line.setAttribute('stroke-linecap', 'round');
+      line.setAttribute('opacity', '0.78');
+      const len = Math.hypot(cb.x - ca.x, cb.y - ca.y);
+      line.style.strokeDasharray = len;
+      line.style.strokeDashoffset = len;
+      linksG.appendChild(line);
+
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('r', '3.2');
+      dot.setAttribute('fill', '#FDBB30');
+      dot.setAttribute('filter', 'url(#glow-orange)');
+      dot.setAttribute('opacity', '0');
+      particlesG.appendChild(dot);
+
+      return { line, len, dot, ca, cb, delay: 3.1 + idx * 0.14 };
+    });
+
+    const nodeObjs = nodeNames.map((name, idx) => {
+      const c = INDIA_CITIES[name];
+      const g = document.createElementNS(ns, 'g');
+      g.setAttribute('opacity', '0');
+
+      const halo = document.createElementNS(ns, 'circle');
+      halo.setAttribute('cx', c.x);
+      halo.setAttribute('cy', c.y);
+      halo.setAttribute('r', name === 'Delhi' || name === 'Mumbai' ? '13' : '9');
+      halo.setAttribute('fill', '#F58220');
+      halo.setAttribute('opacity', '0.26');
+      g.appendChild(halo);
+
+      const core = document.createElementNS(ns, 'circle');
+      core.setAttribute('cx', c.x);
+      core.setAttribute('cy', c.y);
+      core.setAttribute('r', name === 'Delhi' || name === 'Mumbai' ? '5.5' : '4.2');
+      core.setAttribute('fill', '#FDBB30');
+      core.setAttribute('stroke', '#07111F');
+      core.setAttribute('stroke-width', '1.5');
+      g.appendChild(core);
+
+      nodesG.appendChild(g);
+      return { g, halo, delay: 2.3 + idx * 0.12 };
+    });
+
+    const worldCam = document.getElementById('world-cam');
+    const towerBg = document.getElementById('tower-bg');
+    const pulseCore = document.getElementById('pulse-core');
+    const pulseRing1 = document.getElementById('pulse-ring1');
+    const pulseRing2 = document.getElementById('pulse-ring2');
+    const kicker = document.getElementById('kicker');
+    const heroQuote = document.getElementById('hero-quote');
+    const subLine = document.getElementById('sub-line');
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      // Slow cinematic camera push-in
+      const camZoom = lerp(1.0, 1.075, easeInOutCubic(seg(t, 0.0, 10.0)));
+      worldCam.style.transform = `scale(${camZoom.toFixed(4)})`;
+
+      // 0.0 - 2.2s: Initial glowing orange signal pulse
+      const p1 = seg(t, 0.1, 2.2);
+      pulseCore.setAttribute('r', lerp(6, 75, easeOutCubic(p1)).toFixed(1));
+      pulseCore.setAttribute('opacity', (1 - p1 * 0.65).toFixed(3));
+
+      pulseRing1.setAttribute('r', lerp(12, 340, easeOutCubic(p1)).toFixed(1));
+      pulseRing1.setAttribute('opacity', (Math.sin(Math.PI * p1) * 0.85).toFixed(3));
+
+      const p2 = seg(t, 0.45, 2.6);
+      pulseRing2.setAttribute('r', lerp(12, 420, easeOutCubic(p2)).toFixed(1));
+      pulseRing2.setAttribute('opacity', (Math.sin(Math.PI * p2) * 0.65).toFixed(3));
+
+      // 1.0 - 3.0s: Gradually reveal accurate geographical outline of India + tower silhouette
+      const mapP = easeOutCubic(seg(t, 1.0, 2.8));
+      statesFillG.setAttribute('opacity', mapP.toFixed(3));
+      statesStrokeG.setAttribute('opacity', easeOutCubic(seg(t, 1.3, 3.1)).toFixed(3));
+      towerBg.style.opacity = (easeOutCubic(seg(t, 2.0, 4.2)) * 0.82).toFixed(3);
+
+      // 2.3 - 5.0s: Illuminate multiple orange network nodes
+      nodeObjs.forEach((nd) => {
+        const np = easeOutCubic(seg(t, nd.delay, nd.delay + 0.55));
+        nd.g.setAttribute('opacity', np.toFixed(3));
+        const breathe = 1 + 0.25 * Math.sin((t - nd.delay) * 4.0);
+        nd.halo.setAttribute('opacity', (np * 0.26 * breathe).toFixed(3));
+      });
+
+      // 3.1 - 9.0s: Animated thin network lines & particle flow
+      linkObjs.forEach((lk) => {
+        const lp = easeOutQuint(seg(t, lk.delay, lk.delay + 0.8));
+        lk.line.style.strokeDashoffset = (lk.len * (1 - lp)).toFixed(1);
+
+        if (lp > 0.85) {
+          const u = ((t - lk.delay) * 0.55) % 1.0;
+          lk.dot.setAttribute('cx', lerp(lk.ca.x, lk.cb.x, u).toFixed(1));
+          lk.dot.setAttribute('cy', lerp(lk.ca.y, lk.cb.y, u).toFixed(1));
+          lk.dot.setAttribute('opacity', (Math.sin(Math.PI * u) * 0.95).toFixed(3));
+        } else {
+          lk.dot.setAttribute('opacity', '0');
+        }
+      });
+
+      // Opening Hindi Text Animation: "एक समय था..."
+      applyReveal(kicker, seg(t, 1.8, 2.6), 14);
+      applyReveal(heroQuote, seg(t, 2.4, 3.4), 24);
+      applyReveal(subLine, seg(t, 3.5, 4.4), 16);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

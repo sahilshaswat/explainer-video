@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 64px 110px 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .title {
+    font-size: 62px;
+    margin-top: 8px;
+  }
+
+  .dash-wrap {
+    width: 1460px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    z-index: 4;
+  }
+
+  .cards-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+
+  .stat-card {
+    padding: 52px 54px;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(28, 49, 74, 0.95) 0%, rgba(16, 30, 48, 0.98) 100%);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .stat-card.installed {
+    border: 1.5px solid rgba(245, 130, 32, 0.6);
+  }
+
+  .stat-card.onair {
+    border: 1.5px solid rgba(0, 212, 255, 0.6);
+  }
+
+  .top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+  }
+
+  .stat-tag {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stat-num {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 120px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin: 18px 0 10px;
+  }
+
+  .stat-label {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 34px;
+    color: var(--text-primary);
+  }
+
+  .stat-hi {
+    font-family: var(--font-hi-sub);
+    font-size: 23px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  .progress-card {
+    padding: 38px 48px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, rgba(24, 43, 66, 0.94) 0%, rgba(16, 30, 48, 0.97) 100%);
+    border: 1px solid rgba(168, 179, 194, 0.25);
+    opacity: 0;
+  }
+
+  .prog-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--text-primary);
+  }
+
+  .prog-track {
+    width: 100%;
+    height: 38px;
+    border-radius: 19px;
+    background: rgba(245, 130, 32, 0.24);
+    border: 1px solid rgba(245, 130, 32, 0.5);
+    overflow: hidden;
+    position: relative;
+    padding: 4px;
+  }
+
+  .prog-onair {
+    height: 100%;
+    width: 0%;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #0066CC 0%, #00D4FF 100%);
+    box-shadow: 0 0 22px rgba(0, 212, 255, 0.5);
+  }
+
+  .prog-legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+    font-family: var(--font-en);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text-secondary);
+  }
+
+  .source-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(22, 38, 58, 0.9);
+    border: 1px solid rgba(168, 179, 194, 0.28);
+    font-family: var(--font-en);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--text-secondary);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker" style="color:#00D4FF;">DEPLOYMENT DATA DASHBOARD • INSTALLED vs OPERATIONAL</div>
+      <h1 class="hindi-heading title">BSNL 4G नेटवर्क की वास्तविक स्थिति</h1>
+    </div>
+
+    <div class="dash-wrap">
+      <div class="cards-row">
+        <div class="stat-card installed" id="card1">
+          <div class="top-bar" style="background: linear-gradient(90deg, #F58220, #FDBB30);"></div>
+          <div class="stat-tag" style="color:#FDBB30;">INSTALLED INFRASTRUCTURE</div>
+          <div class="stat-num" id="num1">0</div>
+          <div class="stat-label" style="color:#F58220;">4G Sites Installed</div>
+          <div class="stat-hi">कुल स्थापित 4G साइट्स</div>
+        </div>
+
+        <div class="stat-card onair" id="card2">
+          <div class="top-bar" style="background: linear-gradient(90deg, #0066CC, #00D4FF);"></div>
+          <div class="stat-tag" style="color:#00D4FF;">OPERATIONAL NETWORK</div>
+          <div class="stat-num" id="num2">0</div>
+          <div class="stat-label" style="color:#00D4FF;">Sites On-Air</div>
+          <div class="stat-hi">सक्रिय और चालू 4G साइट्स</div>
+        </div>
+      </div>
+
+      <div class="progress-card" id="progCard">
+        <div class="prog-top">
+          <span>Installed vs On-Air Comparison</span>
+          <span style="color:#00D4FF;" id="ratioText">96,295 / 97,993 On-Air</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-onair" id="progFill"></div>
+        </div>
+        <div class="prog-legend">
+          <span>● Cyan Bar: <strong style="color:#00D4FF;">96,295 Sites On-Air</strong></span>
+          <span>● Orange Track: <strong style="color:#F58220;">97,993 4G Sites Installed</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-pill" id="sourcePill">
+      March 2026 – Government-reported figures
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutQuint, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const card1 = document.getElementById('card1');
+  const card2 = document.getElementById('card2');
+  const progCard = document.getElementById('progCard');
+  const num1 = document.getElementById('num1');
+  const num2 = document.getElementById('num2');
+  const progFill = document.getElementById('progFill');
+  const sourcePill = document.getElementById('sourcePill');
+
+  const RATIO_PCT = (96295 / 97993) * 100; // 98.267%
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.02, easeOutCubic(seg(t, 0.0, 11.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 0.9), 20);
+    applyReveal(card1, seg(t, 0.5, 1.5), 26);
+    applyReveal(card2, seg(t, 0.9, 1.9), 26);
+    applyReveal(progCard, seg(t, 2.2, 3.2), 22);
+    applyReveal(sourcePill, seg(t, 3.5, 4.5), 14);
+
+    // Exact digits when finished
+    const p1 = easeOutQuint(seg(t, 1.2, 5.2));
+    num1.textContent = p1 >= 0.999 ? '97,993' : Math.round(p1 * 97993).toLocaleString('en-US');
+
+    const p2 = easeOutQuint(seg(t, 1.8, 5.8));
+    num2.textContent = p2 >= 0.999 ? '96,295' : Math.round(p2 * 96295).toLocaleString('en-US');
+
+    const pBar = easeOutCubic(seg(t, 3.0, 7.2));
+    progFill.style.width = `${(pBar * RATIO_PCT).toFixed(2)}%`;
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

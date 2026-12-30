@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+
+  .center-hero {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 680px;
+    margin-left: -340px;
+    margin-top: -155px;
+    text-align: center;
+    z-index: 5;
+    padding: 40px 44px;
+    border-radius: 26px;
+    background: linear-gradient(155deg, rgba(28, 49, 74, 0.96) 0%, rgba(16, 30, 48, 0.98) 100%);
+    border: 2px solid rgba(245, 130, 32, 0.65);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(245, 130, 32, 0.22);
+    opacity: 0;
+  }
+
+  .hero-kicker {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.16em;
+    color: var(--bsnl-yellow);
+    text-transform: uppercase;
+  }
+
+  .hero-amount {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 98px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin: 14px 0 6px;
+    text-shadow: 0 4px 28px rgba(245, 130, 32, 0.35);
+  }
+
+  .hero-crore {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 38px;
+    letter-spacing: 0.22em;
+    color: var(--bsnl-orange);
+  }
+
+  .hero-sub {
+    font-family: var(--font-hi-sub);
+    font-size: 24px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+  }
+
+  .mod-card {
+    position: absolute;
+    width: 430px;
+    padding: 30px 32px;
+    border-radius: 20px;
+    background: linear-gradient(150deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.97) 100%);
+    border: 1.5px solid rgba(245, 130, 32, 0.42);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45), 0 8px 0 rgba(12, 22, 36, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .mod-icon {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    flex-shrink: 0;
+    background: rgba(245, 130, 32, 0.16);
+    border: 1.5px solid rgba(245, 130, 32, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mod-num {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: var(--bsnl-yellow);
+    text-transform: uppercase;
+  }
+
+  .mod-title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 27px;
+    color: var(--text-primary);
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+
+  .mod-sub {
+    font-family: var(--font-hi-sub);
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .conn-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <svg class="conn-svg" viewBox="0 0 1920 1080">
+      <circle cx="960" cy="540" r="390" fill="none" stroke="rgba(245,130,32,0.14)" stroke-width="1.5" stroke-dasharray="10 10" />
+      <line id="l1" x1="960" y1="540" x2="365" y2="255" stroke="#F58220" stroke-width="2.5" stroke-dasharray="700" stroke-dashoffset="700" />
+      <line id="l2" x1="960" y1="540" x2="1555" y2="255" stroke="#FDBB30" stroke-width="2.5" stroke-dasharray="700" stroke-dashoffset="700" />
+      <line id="l3" x1="960" y1="540" x2="365" y2="825" stroke="#FDBB30" stroke-width="2.5" stroke-dasharray="700" stroke-dashoffset="700" />
+      <line id="l4" x1="960" y1="540" x2="1555" y2="825" stroke="#F58220" stroke-width="2.5" stroke-dasharray="700" stroke-dashoffset="700" />
+    </svg>
+
+    <div class="center-hero" id="centerHero">
+      <div class="hero-kicker">2019 REVIVAL PACKAGE</div>
+      <div class="hero-amount" id="heroAmount">₹0</div>
+      <div class="hero-crore">CRORE</div>
+      <div class="hero-sub">BSNL पुनरुद्धार पैकेज के चार प्रमुख हिस्से</div>
+    </div>
+
+    <div class="mod-card" id="m1" style="left: 120px; top: 170px;">
+      <div class="mod-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="2">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <polyline points="17 11 19 13 23 9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="mod-num">COMPONENT 01</div>
+        <div class="mod-title">VRS</div>
+        <div class="mod-sub">स्वैच्छिक सेवानिवृत्ति योजना</div>
+      </div>
+    </div>
+
+    <div class="mod-card" id="m2" style="right: 120px; top: 170px;">
+      <div class="mod-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FDBB30" stroke-width="2">
+          <path d="M3 10h18M7 15h1m4 0h1"/>
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="mod-num">COMPONENT 02</div>
+        <div class="mod-title">Debt Restructuring</div>
+        <div class="pillar-sub mod-sub">ऋण पुनर्गठन</div>
+      </div>
+    </div>
+
+    <div class="mod-card" id="m3" style="left: 120px; bottom: 170px;">
+      <div class="mod-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FDBB30" stroke-width="2">
+          <rect x="3" y="10" width="7" height="11" rx="1"/>
+          <rect x="14" y="4" width="7" height="17" rx="1"/>
+          <path d="M6.5 14v3M17.5 8v9"/>
+        </svg>
+      </div>
+      <div>
+        <div class="mod-num">COMPONENT 03</div>
+        <div class="mod-title">Asset Monetisation</div>
+        <div class="mod-sub">संपत्ति मुद्रीकरण</div>
+      </div>
+    </div>
+
+    <div class="mod-card" id="m4" style="right: 120px; bottom: 170px;">
+      <div class="mod-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="2">
+          <path d="M12 20V9"/>
+          <path d="M7.5 12.5a6.5 6.5 0 0 1 9 0"/>
+          <path d="M4.5 9.5a11 11 0 0 1 15 0"/>
+          <circle cx="12" cy="8" r="1.5" fill="#F58220"/>
+        </svg>
+      </div>
+      <div>
+        <div class="mod-num">COMPONENT 04</div>
+        <div class="mod-title">4G Spectrum</div>
+        <div class="mod-sub">4G स्पेक्ट्रम आवंटन</div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote" style="position:absolute; bottom:34px; width:100%; text-align:center;">BSNL Revival Package • ₹69,000 Crore Breakdown</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutQuint, easeOutBack, lerp, formatIndianNumber } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const centerHero = document.getElementById('centerHero');
+  const heroAmount = document.getElementById('heroAmount');
+  const mods = [document.getElementById('m1'), document.getElementById('m2'), document.getElementById('m3'), document.getElementById('m4')];
+  const lines = [document.getElementById('l1'), document.getElementById('l2'), document.getElementById('l3'), document.getElementById('l4')];
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    // Starts zoomed-in slightly on hero number, then pulls back as 4 surrounding cards appear
+    const pullBack = lerp(1.12, 0.98, easeOutCubic(seg(t, 3.2, 8.8)));
+    sceneRoot.style.transform = `scale(${pullBack.toFixed(4)})`;
+
+    const heroIntro = easeOutBack(seg(t, 0.2, 1.3));
+    centerHero.style.opacity = seg(t, 0.2, 0.8).toFixed(3);
+    centerHero.style.transform = `scale(${lerp(0.86, 1.0, heroIntro).toFixed(3)})`;
+
+    const countProg = easeOutQuint(seg(t, 0.5, 3.4));
+    heroAmount.textContent = `₹${formatIndianNumber(Math.round(countProg * 69000))}`;
+
+    const starts = [3.6, 4.9, 6.2, 7.5];
+    mods.forEach((m, idx) => {
+      const s = starts[idx];
+      const lp = easeOutCubic(seg(t, s - 0.3, s + 0.6));
+      lines[idx].style.strokeDashoffset = (700 * (1 - lp)).toFixed(1);
+
+      const cp = easeOutBack(seg(t, s, s + 0.95));
+      m.style.opacity = seg(t, s, s + 0.55).toFixed(3);
+      m.style.transform = `translate3d(0, ${lerp(28, 0, cp).toFixed(1)}px, 0) scale(${lerp(0.92, 1.0, cp).toFixed(3)})`;
+    });
+
+    footerNote.style.opacity = seg(t, 1.5, 2.5).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

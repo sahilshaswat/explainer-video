@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 24 – FY 2018-19 Financial Loss (₹14,904 Crore)</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 69, 69, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .bg-graph {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .center-hero {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 12;
+      padding-bottom: 30px;
+    }
+
+    .fy-pill {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: rgba(255, 69, 69, 0.16);
+      border: 1.5px solid #FF4545;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      color: #FF8A8A;
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+
+    .big-figure {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 138px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-shadow: 0 0 48px rgba(255, 69, 69, 0.48);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+    }
+
+    .big-figure .cr {
+      color: var(--loss-red);
+      font-size: 86px;
+      margin-left: 16px;
+    }
+
+    .sub-hi {
+      margin-top: 18px;
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 38px;
+      color: #D2DCE8;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <!-- Subtle Downward Financial Graph Behind Number -->
+    <svg class="bg-graph" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="bg-red" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF4545" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#FF4545" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      <path id="bg-area" d="M 0 1080 L 0 430 C 420 450, 780 510, 1140 650 C 1450 770, 1680 860, 1920 920 L 1920 1080 Z" fill="url(#bg-red)" opacity="0" />
+      <path id="bg-line" d="M 0 430 C 420 450, 780 510, 1140 650 C 1450 770, 1680 860, 1920 920" fill="none" stroke="#FF4545" stroke-width="3.5" opacity="0.45" />
+    </svg>
+
+    <div class="center-hero">
+      <div class="fy-pill" id="fy-pill">FY 2018–19 · ANNUAL NET LOSS</div>
+      <div class="big-figure" id="big-figure">
+        <span id="roll-num">₹0</span><span class="cr">CRORE</span>
+      </div>
+      <div class="sub-hi" id="sub-hi">BSNL का भारी वार्षिक शुद्ध घाटा</div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">स्रोत: संचार मंत्रालय द्वारा संसद में प्रस्तुत आंकड़े (FY 2018–19)</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeOutCubic, easeOutQuint, lerp, formatIndianNumber, applyReveal } from '../components/easing.js';
+
+    const fyPill = document.getElementById('fy-pill');
+    const bigFigure = document.getElementById('big-figure');
+    const rollNum = document.getElementById('roll-num');
+    const subHi = document.getElementById('sub-hi');
+    const bgArea = document.getElementById('bg-area');
+    const bgLine = document.getElementById('bg-line');
+
+    const len = bgLine.getTotalLength();
+    bgLine.style.strokeDasharray = len;
+    bgLine.style.strokeDashoffset = len;
+
+    window.DURATION = 9.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(fyPill, seg(t, 0.3, 1.1), 14);
+
+      // Subtle downward graph draws behind number
+      const gp = easeOutCubic(seg(t, 0.6, 5.2));
+      bgLine.style.strokeDashoffset = (len * (1 - gp)).toFixed(1);
+      bgArea.setAttribute('opacity', (gp * 0.9).toFixed(3));
+
+      // Roll from 0 and stop precisely at 14,904
+      const np = easeOutQuint(seg(t, 1.0, 4.8));
+      bigFigure.style.opacity = Math.min(1, seg(t, 0.9, 1.5)).toFixed(3);
+      rollNum.textContent = `₹${formatIndianNumber(lerp(0, 14904, np))}`;
+
+      applyReveal(subHi, seg(t, 4.4, 5.4), 18);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

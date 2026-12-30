@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 58px 100px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 5;
+    opacity: 0;
+  }
+
+  .title {
+    font-size: 64px;
+    margin-top: 8px;
+  }
+
+  .hub-stage {
+    position: relative;
+    width: 1580px;
+    height: 670px;
+    z-index: 4;
+  }
+
+  .hub-svg {
+    position: absolute;
+    inset: 0;
+    width: 1580px;
+    height: 670px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .phone-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 210px;
+    height: 360px;
+    margin-left: -105px;
+    margin-top: -180px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, #1F3756 0%, #0E1B2E 100%);
+    border: 3px solid #00D4FF;
+    box-shadow: 0 28px 65px rgba(0,0,0,0.55), 0 0 44px rgba(0, 212, 255, 0.25);
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 270px;
+    border-radius: 18px;
+    background: #081220;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .cir-mod {
+    position: absolute;
+    width: 410px;
+    height: 150px;
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(28, 49, 74, 0.95) 0%, rgba(16, 30, 48, 0.98) 100%);
+    border: 1.5px solid rgba(245, 130, 32, 0.5);
+    box-shadow: 0 20px 46px rgba(0,0,0,0.44);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .cir-badge {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: rgba(0, 212, 255, 0.14);
+    border: 2px solid #00D4FF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cir-title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--text-primary);
+  }
+
+  .cir-hi {
+    font-family: var(--font-hi-sub);
+    font-size: 21px;
+    color: var(--bsnl-yellow);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker">BEYOND INFRASTRUCTURE • REAL USER TEST</div>
+      <h1 class="hindi-heading title">असली चुनौती है बेहतर सर्विस देना।</h1>
+    </div>
+
+    <div class="hub-stage">
+      <svg class="hub-svg" viewBox="0 0 1580 670">
+        <circle cx="790" cy="335" r="240" fill="none" stroke="rgba(0,212,255,0.14)" stroke-width="1.5" stroke-dasharray="8 8" />
+        <line id="ln1" x1="685" y1="275" x2="495" y2="165" stroke="#F58220" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="280" />
+        <line id="ln2" x1="895" y1="275" x2="1085" y2="165" stroke="#00D4FF" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="280" />
+        <line id="ln3" x1="685" y1="395" x2="495" y2="505" stroke="#00D4FF" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="280" />
+        <line id="ln4" x1="895" y1="395" x2="1085" y2="505" stroke="#20D68A" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="280" />
+      </svg>
+
+      <div class="phone-center" id="phoneCenter">
+        <div style="width: 48px; height: 5px; border-radius: 99px; background: rgba(168,179,194,0.35);"></div>
+        <div class="phone-screen">
+          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+            <path d="M2 20h.01M7 20v-4M12 20v-8M17 20V8M22 20V4"/>
+          </svg>
+          <div style="font-family: var(--font-en); font-weight: 800; font-size: 20px; color: #F5F7FA; text-align:center;">USER EXPERIENCE</div>
+          <div style="font-family: var(--font-en); font-weight: 600; font-size: 14px; color: #FDBB30;">QUALITY BENCHMARK</div>
+        </div>
+        <div style="width: 34px; height: 6px; border-radius: 99px; background: rgba(0,212,255,0.45);"></div>
+      </div>
+
+      <div class="cir-mod" id="c1" style="left: 90px; top: 90px;">
+        <div class="cir-badge" style="border-color:#F58220; background:rgba(245,130,32,0.14);">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#F58220" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cir-title">1. Network Coverage</div>
+          <div class="cir-hi">हर कोने में मजबूत सिग्नल</div>
+        </div>
+      </div>
+
+      <div class="cir-mod" id="c2" style="right: 90px; top: 90px; border-color: rgba(0,212,255,0.5);">
+        <div class="cir-badge">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+            <path d="M12 14l4-4M3.34 19a10 10 0 1 1 17.32 0"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cir-title">2. Internet Speed</div>
+          <div class="cir-hi">तेज़ और स्थिर डेटा स्पीड</div>
+        </div>
+      </div>
+
+      <div class="cir-mod" id="c3" style="left: 90px; bottom: 90px; border-color: rgba(0,212,255,0.5);">
+        <div class="cir-badge">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cir-title">3. Call Quality</div>
+          <div class="cir-hi">साफ़ आवाज़, बिना कॉल ड्रॉप</div>
+        </div>
+      </div>
+
+      <div class="cir-mod" id="c4" style="right: 90px; bottom: 90px; border-color: rgba(32,214,138,0.55);">
+        <div class="cir-badge" style="border-color:#20D68A; background:rgba(32,214,138,0.14);">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#20D68A" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cir-title">4. Customer Experience</div>
+          <div class="cir-hi">ग्राहकों का भरोसा और संतुष्टि</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote">Service Quality • Retaining Users In A Competitive 4G Market</div>
+  </div>
+</div>
+
+<script type="module">
+  import { seg, easeOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 10.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const phoneCenter = document.getElementById('phoneCenter');
+  const mods = [document.getElementById('c1'), document.getElementById('c2'), document.getElementById('c3'), document.getElementById('c4')];
+  const lines = [document.getElementById('ln1'), document.getElementById('ln2'), document.getElementById('ln3'), document.getElementById('ln4')];
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    const camScale = lerp(1.0, 1.022, easeOutCubic(seg(t, 0.0, 9.6)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 0.9), 20);
+
+    const pp = easeOutBack(seg(t, 0.5, 1.5));
+    phoneCenter.style.opacity = seg(t, 0.5, 1.0).toFixed(3);
+    phoneCenter.style.transform = `scale(${lerp(0.84, 1.0, pp).toFixed(3)})`;
+
+    const starts = [1.8, 3.1, 4.4, 5.7];
+    mods.forEach((m, idx) => {
+      const s = starts[idx];
+      const lp = easeOutCubic(seg(t, s - 0.3, s + 0.5));
+      lines[idx].style.strokeDashoffset = (280 * (1 - lp)).toFixed(1);
+      applyReveal(m, seg(t, s, s + 0.9), 22);
+    });
+
+    footerNote.style.opacity = seg(t, 1.0, 1.8).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

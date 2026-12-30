@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 19 – Jio vs BSNL Rollout Race</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(0, 212, 255, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 70%, rgba(245, 130, 32, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 46px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .lanes-wrap {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 205px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      z-index: 12;
+    }
+
+    .lane-card {
+      padding: 28px 34px;
+      opacity: 0;
+    }
+
+    .lane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .lane-title {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lane-status {
+      font-family: var(--font-hindi-body);
+      font-weight: 600;
+      font-size: 16px;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .track-bar {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(7, 17, 31, 0.85);
+      border: 1px solid rgba(72, 104, 138, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+    }
+
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .st-pill {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(16, 30, 48, 0.82);
+      border: 1px solid rgba(72, 104, 138, 0.4);
+      text-align: center;
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 14px;
+      color: #A8B3C2;
+    }
+
+    .end-quote {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      bottom: 94px;
+      text-align: center;
+      z-index: 16;
+      opacity: 0;
+    }
+
+    .end-quote span {
+      display: inline-block;
+      padding: 14px 36px;
+      border-radius: 12px;
+      background: rgba(16, 30, 48, 0.94);
+      border: 1.5px solid rgba(255, 69, 69, 0.6);
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--jio-cyan); margin-bottom: 6px;">
+        SYMBOLIC ROLLOUT COMPARISON · TIMING ADVANTAGE
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">4G विस्तार की दौड़: Jio बनाम BSNL</h1>
+    </div>
+
+    <div class="lanes-wrap">
+      <!-- Lane 1: Jio Network Expansion -->
+      <div class="doc-card lane-card" id="lane1" style="border-color: rgba(0, 212, 255, 0.55);">
+        <div class="lane-head">
+          <div class="lane-title" style="color: var(--jio-cyan);">
+            <span style="width: 14px; height: 14px; border-radius: 50%; background: #00D4FF;"></span>
+            Lane 1 · Jio 4G Network Expansion
+          </div>
+          <div class="lane-status" style="background: rgba(0,212,255,0.16); border: 1px solid #00D4FF; color: #00D4FF;">
+            तेज़ 4G विस्तार पूरा
+          </div>
+        </div>
+        <div class="track-bar">
+          <div class="track-fill" id="fill1" style="background: linear-gradient(90deg, #0066CC, #00D4FF); box-shadow: 0 0 18px rgba(0,212,255,0.45);"></div>
+        </div>
+        <div class="stages-row">
+          <div class="st-pill" id="j1">1. 4G Spectrum Ready</div>
+          <div class="st-pill" id="j2">2. All-IP Core Network</div>
+          <div class="st-pill" id="j3">3. Rapid Tower Rollout</div>
+          <div class="st-pill" id="j4">4. Nationwide 4G Launch</div>
+        </div>
+      </div>
+
+      <!-- Lane 2: BSNL Network Transition -->
+      <div class="doc-card lane-card" id="lane2" style="border-color: rgba(245, 130, 32, 0.55);">
+        <div class="lane-head">
+          <div class="lane-title" style="color: var(--bsnl-yellow);">
+            <span style="width: 14px; height: 14px; border-radius: 50%; background: #F58220;"></span>
+            Lane 2 · BSNL Network Transition
+          </div>
+          <div class="lane-status" style="background: rgba(245,130,32,0.16); border: 1px solid #F58220; color: #FDBB30;">
+            प्रक्रिया व संक्रमण जारी
+          </div>
+        </div>
+        <div class="track-bar">
+          <div class="track-fill" id="fill2" style="background: linear-gradient(90deg, #F58220, #FDBB30); box-shadow: 0 0 14px rgba(245,130,32,0.35);"></div>
+        </div>
+        <div class="stages-row">
+          <div class="st-pill" id="b1">1. Legacy 2G / 3G Base</div>
+          <div class="st-pill" id="b2">2. Policy &amp; Funding Review</div>
+          <div class="st-pill" id="b3">3. 4G Upgrade Pending</div>
+          <div class="st-pill" id="b4">4. Transition In Progress</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="end-quote" id="end-quote">
+      <span>कुछ साल की देरी... बहुत महंगी पड़ सकती है।</span>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">प्रतीकात्मक तुलना — समय के साथ बढ़ता तकनीकी अंतर</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeOutCubic, applyReveal } from '../components/easing.js';
+
+    const headerWrap = document.getElementById('header-wrap');
+    const lane1 = document.getElementById('lane1');
+    const lane2 = document.getElementById('lane2');
+    const fill1 = document.getElementById('fill1');
+    const fill2 = document.getElementById('fill2');
+    const endQuote = document.getElementById('end-quote');
+
+    const jPills = ['j1', 'j2', 'j3', 'j4'].map((id) => document.getElementById(id));
+    const bPills = ['b1', 'b2', 'b3', 'b4'].map((id) => document.getElementById(id));
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+      applyReveal(lane1, seg(t, 0.7, 1.5), 18);
+      applyReveal(lane2, seg(t, 1.3, 2.1), 18);
+
+      const p1 = easeOutCubic(seg(t, 1.8, 6.2));
+      fill1.style.width = `${(p1 * 96).toFixed(1)}%`;
+      jPills.forEach((el, i) => {
+        const active = p1 > (i * 0.23 + 0.05);
+        el.style.borderColor = active ? '#00D4FF' : 'rgba(72,104,138,0.4)';
+        el.style.color = active ? '#F5F7FA' : '#A8B3C2';
+        el.style.background = active ? 'rgba(0, 102, 204, 0.34)' : 'rgba(16, 30, 48, 0.82)';
+      });
+
+      const p2 = easeOutCubic(seg(t, 2.2, 7.6));
+      fill2.style.width = `${(p2 * 44).toFixed(1)}%`;
+      bPills.forEach((el, i) => {
+        const active = i < 2 && p2 > (i * 0.16 + 0.05);
+        el.style.borderColor = active ? '#F58220' : 'rgba(72,104,138,0.4)';
+        el.style.color = active ? '#F5F7FA' : '#7E8C9E';
+        el.style.background = active ? 'rgba(245, 130, 32, 0.24)' : 'rgba(16, 30, 48, 0.62)';
+      });
+
+      applyReveal(endQuote, seg(t, 7.4, 8.4), 18);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

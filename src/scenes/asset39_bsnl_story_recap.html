@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="../theme/tokens.css" />
+<style>
+  .scene {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 58px 96px 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header {
+    text-align: center;
+    z-index: 4;
+    opacity: 0;
+  }
+
+  .title {
+    font-size: 62px;
+    margin-top: 6px;
+  }
+
+  .recap-grid {
+    width: 1680px;
+    height: 690px;
+    display: grid;
+    grid-template-columns: 520px 420px 520px;
+    gap: 110px;
+    align-items: center;
+    position: relative;
+    z-index: 4;
+  }
+
+  .conn-svg {
+    position: absolute;
+    inset: 0;
+    width: 1680px;
+    height: 690px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .group-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 3;
+  }
+
+  .group-label {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0;
+  }
+
+  .pill-card {
+    padding: 24px 28px;
+    border-radius: 18px;
+    background: linear-gradient(150deg, rgba(28, 49, 74, 0.94) 0%, rgba(16, 30, 48, 0.97) 100%);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.42);
+    opacity: 0;
+  }
+
+  .pill-card.strength {
+    border: 1.5px solid rgba(0, 212, 255, 0.42);
+    border-left: 6px solid #00D4FF;
+  }
+
+  .pill-card.gap {
+    border: 1.5px solid rgba(255, 69, 69, 0.55);
+    border-left: 6px solid #FF4545;
+    background: linear-gradient(150deg, rgba(46, 30, 42, 0.92) 0%, rgba(18, 28, 44, 0.97) 100%);
+  }
+
+  .card-title {
+    font-family: var(--font-en);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--text-primary);
+  }
+
+  .card-hi {
+    font-family: var(--font-hi-sub);
+    font-size: 21px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .center-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg-grid"></div>
+  <div class="vignette"></div>
+
+  <div class="scene" id="sceneRoot">
+    <div class="header" id="headerBlock">
+      <div class="en-kicker">STRATEGIC RECAP • STRENGTHS vs CRITICAL GAPS</div>
+      <h1 class="hindi-heading title">BSNL के सफ़र का पूरा सार</h1>
+    </div>
+
+    <div class="recap-grid">
+      <svg class="conn-svg" viewBox="0 0 1680 690">
+        <line id="gl1" x1="520" y1="150" x2="720" y2="310" stroke="#00D4FF" stroke-width="2" stroke-dasharray="320" stroke-dashoffset="320" />
+        <line id="gl2" x1="520" y1="280" x2="720" y2="330" stroke="#00D4FF" stroke-width="2" stroke-dasharray="320" stroke-dashoffset="320" />
+        <line id="gl3" x1="520" y1="410" x2="720" y2="355" stroke="#00D4FF" stroke-width="2" stroke-dasharray="320" stroke-dashoffset="320" />
+        <line id="gl4" x1="520" y1="540" x2="720" y2="380" stroke="#00D4FF" stroke-width="2" stroke-dasharray="320" stroke-dashoffset="320" />
+
+        <line id="rl1" x1="960" y1="315" x2="1160" y2="195" stroke="#FF4545" stroke-width="2.5" stroke-dasharray="320" stroke-dashoffset="320" />
+        <line id="rl2" x1="960" y1="345" x2="1160" y2="345" stroke="#F58220" stroke-width="2.5" stroke-dasharray="320" stroke-dashoffset="320" />
+        <line id="rl3" x1="960" y1="375" x2="1160" y2="495" stroke="#FF4545" stroke-width="2.5" stroke-dasharray="320" stroke-dashoffset="320" />
+      </svg>
+
+      <div class="group-col">
+        <div class="group-label" id="lbl1" style="color: #00D4FF;">FOUNDATION STRENGTHS</div>
+        <div class="pill-card strength" id="s1">
+          <div class="card-title">Infrastructure</div>
+          <div class="card-hi">विशाल देशव्यापी टॉवर व फाइबर बेस</div>
+        </div>
+        <div class="pill-card strength" id="s2">
+          <div class="card-title">Customers</div>
+          <div class="card-hi">शुरुआती दौर में मज़बूत ग्राहक आधार</div>
+        </div>
+        <div class="pill-card strength" id="s3">
+          <div class="card-title">Government Support</div>
+          <div class="card-hi">सार्वजनिक क्षेत्र का नीतिगत सहयोग</div>
+        </div>
+        <div class="pill-card strength" id="s4">
+          <div class="card-title">Technology</div>
+          <div class="card-hi">तकनीकी क्षमता और स्वदेशी 4G पहल</div>
+        </div>
+      </div>
+
+      <div class="center-wrap" id="centerWrap"></div>
+
+      <div class="group-col">
+        <div class="group-label" id="lbl2" style="color: #FF6B6B;">WHAT HELD IT BACK</div>
+        <div class="pill-card gap" id="g1">
+          <div class="card-title" style="color: #FF9494;">Timely Investment</div>
+          <div class="card-hi">सही समय पर पूंजी निवेश की कमी</div>
+        </div>
+        <div class="pill-card gap" id="g2" style="border-left-color: #F58220;">
+          <div class="card-title" style="color: #FDBB30;">Fast Decisions</div>
+          <div class="card-hi">तेज़ और लचीले फैसलों में देरी</div>
+        </div>
+        <div class="pill-card gap" id="g3">
+          <div class="card-title" style="color: #FF9494;">Market Adaptation</div>
+          <div class="card-hi">तेज़ बदलते बाज़ार के अनुसार ढलने में देर</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-footer" id="footerNote">BSNL Case Study Recap • Core Assets vs Execution Bottlenecks</div>
+  </div>
+</div>
+
+<script type="module">
+  import { bsnlIdentityBadge } from '../components/icons.js';
+  import { seg, easeOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+  window.DURATION = 12.0;
+
+  const sceneRoot = document.getElementById('sceneRoot');
+  const headerBlock = document.getElementById('headerBlock');
+  const centerWrap = document.getElementById('centerWrap');
+  centerWrap.innerHTML = bsnlIdentityBadge('1.36');
+
+  const lbl1 = document.getElementById('lbl1');
+  const lbl2 = document.getElementById('lbl2');
+  const sCards = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3'), document.getElementById('s4')];
+  const gCards = [document.getElementById('g1'), document.getElementById('g2'), document.getElementById('g3')];
+  const gLines = [document.getElementById('gl1'), document.getElementById('gl2'), document.getElementById('gl3'), document.getElementById('gl4')];
+  const rLines = [document.getElementById('rl1'), document.getElementById('rl2'), document.getElementById('rl3')];
+  const footerNote = document.getElementById('footerNote');
+
+  window.renderAtTime = function renderAtTime(t) {
+    // Subtle pull-back as both groups assemble around central BSNL badge
+    const camScale = lerp(1.05, 0.99, easeOutCubic(seg(t, 1.5, 10.5)));
+    sceneRoot.style.transform = `scale(${camScale.toFixed(4)})`;
+
+    applyReveal(headerBlock, seg(t, 0.15, 0.9), 20);
+
+    const cp = easeOutBack(seg(t, 0.4, 1.5));
+    centerWrap.style.opacity = seg(t, 0.4, 1.0).toFixed(3);
+    centerWrap.style.transform = `scale(${lerp(0.86, 1.0, cp).toFixed(3)})`;
+
+    applyReveal(lbl1, seg(t, 1.2, 1.9), 14);
+    sCards.forEach((c, idx) => {
+      const s = 1.5 + idx * 0.65;
+      applyReveal(c, seg(t, s, s + 0.8), 20);
+      const lp = easeOutCubic(seg(t, s, s + 0.7));
+      gLines[idx].style.strokeDashoffset = (320 * (1 - lp)).toFixed(1);
+    });
+
+    applyReveal(lbl2, seg(t, 5.0, 5.7), 14);
+    gCards.forEach((c, idx) => {
+      const s = 5.4 + idx * 0.9;
+      applyReveal(c, seg(t, s, s + 0.85), 20);
+      const lp = easeOutCubic(seg(t, s, s + 0.7));
+      rLines[idx].style.strokeDashoffset = (320 * (1 - lp)).toFixed(1);
+    });
+
+    footerNote.style.opacity = seg(t, 1.2, 2.0).toFixed(3);
+  };
+
+  window.renderAtTime(0);
+</script>
+</body>
+</html>

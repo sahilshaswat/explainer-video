@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 11 – Changing Customer Requirements</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 52px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .user-hub {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      transform: translate(-50%, -50%);
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1E3856, #0F2036);
+      border: 2px solid rgba(245, 247, 250, 0.35);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .circ-mod {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(28, 49, 74, 0.94), rgba(16, 30, 48, 0.92));
+      border: 2px solid rgba(245, 130, 32, 0.6);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      z-index: 12;
+      opacity: 0;
+      transform-origin: center center;
+    }
+
+    .circ-mod.cyan {
+      border-color: rgba(0, 212, 255, 0.72);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58), 0 0 34px rgba(0, 212, 255, 0.22);
+    }
+
+    .circ-title {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .circ-hi {
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: #C4D0DC;
+    }
+
+    .bottom-text {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      bottom: 92px;
+      text-align: center;
+      z-index: 16;
+      opacity: 0;
+    }
+
+    .bottom-text span {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 12px;
+      background: rgba(16, 30, 48, 0.92);
+      border: 1px solid rgba(0, 212, 255, 0.55);
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--jio-cyan); margin-bottom: 8px;">
+        CONSUMER BEHAVIOR SHIFT · VOICE TO DATA
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">ग्राहकों की बदलती ज़रूरतें</h1>
+    </div>
+
+    <svg viewBox="0 0 1920 1080" style="position: absolute; inset: 0; width: 1920px; height: 1080px;">
+      <line id="ln-call" x1="960" y1="572" x2="450" y2="572" stroke="#F58220" stroke-width="2.5" stroke-dasharray="6 6" opacity="0" />
+      <line id="ln-net" x1="960" y1="572" x2="1410" y2="380" stroke="#00D4FF" stroke-width="2.8" opacity="0" />
+      <line id="ln-vid" x1="960" y1="572" x2="1410" y2="730" stroke="#00D4FF" stroke-width="2.8" opacity="0" />
+    </svg>
+
+    <!-- Central Smartphone User Silhouette -->
+    <div class="user-hub" id="user-hub">
+      <svg width="86" height="86" viewBox="0 0 64 64" fill="none">
+        <circle cx="28" cy="18" r="9" stroke="#F5F7FA" stroke-width="2.8"/>
+        <path d="M12 50C12 39 19 33 28 33C35 33 41 37 43 44" stroke="#F5F7FA" stroke-width="2.8" stroke-linecap="round"/>
+        <rect x="42" y="26" width="14" height="24" rx="3" fill="#0B192C" stroke="#00D4FF" stroke-width="2.4"/>
+      </svg>
+      <div style="font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 600; font-size: 16px; color: #C2CDD9;">
+        स्मार्टफोन यूज़र
+      </div>
+    </div>
+
+    <!-- 3 Circular Modules -->
+    <div class="circ-mod" id="mod-call" style="left: 330px; top: 452px;">
+      <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+        <path d="M14 10H20L23 18L19 21C21 25 23 27 27 29L30 25L38 28V34C38 36.2 36.2 38 34 38C20.7 38 10 27.3 10 14C10 11.8 11.8 10 14 10Z" stroke="#F58220" stroke-width="2.8" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="circ-title">Calling</div>
+        <div class="circ-hi">वॉइस कॉल</div>
+      </div>
+    </div>
+
+    <div class="circ-mod cyan" id="mod-net" style="left: 1290px; top: 260px;">
+      <div id="ico-net"></div>
+      <div>
+        <div class="circ-title">Internet</div>
+        <div class="circ-hi">तेज़ इंटरनेट</div>
+      </div>
+    </div>
+
+    <div class="circ-mod cyan" id="mod-vid" style="left: 1290px; top: 610px;">
+      <div id="ico-vid"></div>
+      <div>
+        <div class="circ-title">Video Streaming</div>
+        <div class="circ-hi">वीडियो स्ट्रीमिंग</div>
+      </div>
+    </div>
+
+    <div class="bottom-text" id="bottom-text">
+      <span>अब सिर्फ कॉल नहीं, तेज इंटरनेट भी चाहिए था।</span>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">वॉइस से हाई-स्पीड डेटा की ओर बढ़ता बाज़ार</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, easeInOutCubic, easeOutBack, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('ico-net').innerHTML = ICONS.data('#00D4FF', 46);
+    document.getElementById('ico-vid').innerHTML = ICONS.video('#00D4FF', 46);
+
+    const headerWrap = document.getElementById('header-wrap');
+    const userHub = document.getElementById('user-hub');
+    const modCall = document.getElementById('mod-call');
+    const modNet = document.getElementById('mod-net');
+    const modVid = document.getElementById('mod-vid');
+    const lnCall = document.getElementById('ln-call');
+    const lnNet = document.getElementById('ln-net');
+    const lnVid = document.getElementById('ln-vid');
+    const bottomText = document.getElementById('bottom-text');
+
+    window.DURATION = 10.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+
+      const up = easeOutBack(seg(t, 0.5, 1.3), 1.1);
+      userHub.style.opacity = Math.min(1, seg(t, 0.5, 0.9)).toFixed(3);
+      userHub.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.0, up).toFixed(4)})`;
+
+      // Calling appears prominent first (1.2 - 3.6s), then scales down slightly as Data/Video surge
+      const callAppear = easeOutCubic(seg(t, 1.1, 1.9));
+      const shiftP = easeInOutCubic(seg(t, 4.0, 6.4));
+      const callScale = lerp(1.14, 0.84, shiftP);
+      modCall.style.opacity = (callAppear * lerp(1.0, 0.72, shiftP)).toFixed(3);
+      modCall.style.transform = `scale(${(callAppear * callScale).toFixed(3)})`;
+      lnCall.style.opacity = (callAppear * lerp(0.85, 0.45, shiftP)).toFixed(3);
+
+      // Internet & Video Streaming appear and grow larger
+      const netAppear = easeOutCubic(seg(t, 2.4, 3.2));
+      const netScale = lerp(0.86, 1.14, shiftP);
+      modNet.style.opacity = netAppear.toFixed(3);
+      modNet.style.transform = `scale(${(netAppear * netScale).toFixed(3)})`;
+      lnNet.style.opacity = (netAppear * 0.85).toFixed(3);
+
+      const vidAppear = easeOutCubic(seg(t, 3.0, 3.8));
+      const vidScale = lerp(0.86, 1.14, shiftP);
+      modVid.style.opacity = vidAppear.toFixed(3);
+      modVid.style.transform = `scale(${(vidAppear * vidScale).toFixed(3)})`;
+      lnVid.style.opacity = (vidAppear * 0.85).toFixed(3);
+
+      applyReveal(bottomText, seg(t, 5.8, 6.8), 18);
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

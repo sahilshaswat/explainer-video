@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 21 – Spectrum and Investment Challenge</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 28% 45%, rgba(245, 130, 32, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 72% 45%, rgba(0, 212, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 48px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .cards-grid {
+      position: absolute;
+      top: 195px;
+      left: 96px;
+      right: 96px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      z-index: 12;
+    }
+
+    .comp-card {
+      padding: 32px 34px;
+      opacity: 0;
+    }
+
+    .card-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(72, 104, 138, 0.5);
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .b-item {
+      padding: 16px 20px;
+      border-radius: 12px;
+      background: rgba(11, 23, 39, 0.72);
+      border: 1px solid rgba(72, 104, 138, 0.4);
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 20px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+    }
+
+    .readiness-tl {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 98px;
+      padding: 22px 34px;
+      z-index: 14;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--bsnl-yellow); margin-bottom: 6px;">
+        READINESS GAP · SPECTRUM &amp; CAPITAL INVESTMENT
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">स्पेक्ट्रम और निवेश की दोहरी चुनौती</h1>
+    </div>
+
+    <div class="cards-grid">
+      <!-- BSNL Card -->
+      <div class="doc-card comp-card" id="card-bsnl" style="border-top: 4px solid var(--bsnl-orange);">
+        <div class="card-hdr">
+          <div style="font-family: Inter, sans-serif; font-weight: 800; font-size: 30px; color: var(--bsnl-orange);">BSNL</div>
+          <span style="font-family: Inter, sans-serif; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(245,130,32,0.16); color: #FDBB30; border: 1px solid rgba(245,130,32,0.5);">MULTI-FACTOR DELAY</span>
+        </div>
+        <div class="bullet-list">
+          <div class="b-item" id="b1"><span style="color: #F58220;">●</span> स्पेक्ट्रम और निवेश संबंधी निर्णय प्रक्रिया</div>
+          <div class="b-item" id="b2"><span style="color: #FF4545;">●</span> 4G नेटवर्क रोलआउट में देरी</div>
+          <div class="b-item" id="b3"><span style="color: #FDBB30;">●</span> पुराने नेटवर्क अपग्रेड की चुनौतियां</div>
+        </div>
+      </div>
+
+      <!-- Private Competitors Card -->
+      <div class="doc-card comp-card" id="card-priv" style="border-top: 4px solid var(--jio-cyan);">
+        <div class="card-hdr">
+          <div style="font-family: Inter, sans-serif; font-weight: 800; font-size: 30px; color: var(--jio-cyan);">Private Competitors</div>
+          <span style="font-family: Inter, sans-serif; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(0,212,255,0.14); color: #00D4FF; border: 1px solid rgba(0,212,255,0.45);">CONTINUOUS EXPANSION</span>
+        </div>
+        <div class="bullet-list">
+          <div class="b-item" id="p1"><span style="color: #00D4FF;">●</span> नेटवर्क में निरंतर पूंजी निवेश</div>
+          <div class="b-item" id="p2"><span style="color: #00D4FF;">●</span> तेज़ी से टावर और फाइबर विस्तार</div>
+          <div class="b-item" id="p3"><span style="color: #20D68A;">●</span> समय पर आधुनिक तकनीक का अपग्रेड</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Readiness Timeline -->
+    <div class="doc-card readiness-tl" id="readiness-tl">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-family: 'Noto Sans Devanagari', sans-serif; font-size: 15px; color: #C2CDD9;">
+        <span>रोलआउट तैयारी तुलना (Timeline Readiness)</span>
+        <span>2016 → 2019 → 2023+</span>
+      </div>
+      <svg viewBox="0 0 1650 62" width="100%" height="62">
+        <text x="0" y="20" fill="#00D4FF" font-family="Inter, sans-serif" font-weight="700" font-size="14">PRIVATE 4G</text>
+        <rect x="135" y="10" width="1500" height="10" rx="5" fill="#0B192C" />
+        <rect id="rtl-priv" x="135" y="10" width="0" height="10" rx="5" fill="#00D4FF" />
+
+        <text x="0" y="52" fill="#F58220" font-family="Inter, sans-serif" font-weight="700" font-size="14">BSNL 4G</text>
+        <rect x="135" y="42" width="1500" height="10" rx="5" fill="#0B192C" />
+        <rect id="rtl-bsnl" x="1110" y="42" width="0" height="10" rx="5" fill="#F58220" />
+      </svg>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">निवेश, निर्णय और स्पेक्ट्रम — संयुक्त प्रभाव का विश्लेषण</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, easeOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    const headerWrap = document.getElementById('header-wrap');
+    const cardBsnl = document.getElementById('card-bsnl');
+    const cardPriv = document.getElementById('card-priv');
+    const readinessTl = document.getElementById('readiness-tl');
+    const rtlPriv = document.getElementById('rtl-priv');
+    const rtlBsnl = document.getElementById('rtl-bsnl');
+    const bItems = ['b1', 'b2', 'b3'].map((id) => document.getElementById(id));
+    const pItems = ['p1', 'p2', 'p3'].map((id) => document.getElementById(id));
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerWrap, seg(t, 0.2, 0.9), 14);
+      applyReveal(cardBsnl, seg(t, 0.7, 1.5), 20);
+      applyReveal(cardPriv, seg(t, 1.1, 1.9), 20);
+
+      bItems.forEach((el, i) => applyReveal(el, seg(t, 1.8 + i * 0.7, 2.5 + i * 0.7), 14));
+      pItems.forEach((el, i) => applyReveal(el, seg(t, 2.2 + i * 0.7, 2.9 + i * 0.7), 14));
+
+      applyReveal(readinessTl, seg(t, 4.6, 5.5), 18);
+      rtlPriv.setAttribute('width', lerp(0, 1500, easeOutCubic(seg(t, 5.4, 8.6))).toFixed(1));
+      rtlBsnl.setAttribute('width', lerp(0, 525, easeOutCubic(seg(t, 6.8, 9.6))).toFixed(1));
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

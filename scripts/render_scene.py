@@ -33,7 +33,7 @@ def start_server(directory: Path):
     return httpd, port
 
 
-def render_scene(scene_rel_path: str, out_mp4: str, fps: int = 30, preview_times=(2.0, 5.0, 9.0), preview_only: bool = False):
+def render_scene(scene_rel_path: str, out_mp4: str, fps: int = 30, preview_times=(2.0, 5.0, 9.0), preview_only: bool = False, fast: bool = False):
     out_path = ROOT / out_mp4
     out_path.parent.mkdir(parents=True, exist_ok=True)
     scene_name = out_path.stem
@@ -47,7 +47,9 @@ def render_scene(scene_rel_path: str, out_mp4: str, fps: int = 30, preview_times
 
     httpd, port = start_server(ROOT)
     url = f"http://127.0.0.1:{port}/{scene_rel_path}"
-    print(f"Rendering {url} -> {out_path} (preview_only={preview_only})", flush=True)
+    print(f"Rendering {url} -> {out_path} (preview_only={preview_only}, fast={fast})", flush=True)
+
+    ext = "jpg" if fast else "png"
 
     try:
         with sync_playwright() as p:
@@ -89,10 +91,17 @@ def render_scene(scene_rel_path: str, out_mp4: str, fps: int = 30, preview_times
             for f in range(total_frames):
                 t = f / fps
                 page.evaluate("(timeSec) => window.renderAtTime(timeSec)", t)
-                frame_file = frames_dir / f"frame_{f:04d}.png"
-                page.screenshot(path=str(frame_file), type="png")
+                frame_file = frames_dir / f"frame_{f:04d}.{ext}"
+                if fast:
+                    page.screenshot(path=str(frame_file), type="jpeg", quality=98)
+                else:
+                    page.screenshot(path=str(frame_file), type="png")
                 if f in preview_frames:
-                    shutil.copy(frame_file, previews_dir / f"{scene_name}_t{int(preview_frames[f]):02d}.png")
+                    pfile = previews_dir / f"{scene_name}_t{int(preview_frames[f]):02d}.png"
+                    if fast:
+                        page.screenshot(path=str(pfile), type="png")
+                    else:
+                        shutil.copy(frame_file, pfile)
                 if (f + 1) % 60 == 0 or f == total_frames - 1:
                     print(f"  Captured {f + 1}/{total_frames} frames", flush=True)
 
@@ -106,16 +115,15 @@ def render_scene(scene_rel_path: str, out_mp4: str, fps: int = 30, preview_times
         "ffmpeg",
         "-y",
         "-framerate", str(fps),
-        "-i", str(frames_dir / "frame_%04d.png"),
+        "-i", str(frames_dir / f"frame_%04d.{ext}"),
         "-c:v", "libx264",
         "-pix_fmt", "yuv420p",
         "-crf", "17",
-        "-preset", "slow",
+        "-preset", "medium" if fast else "slow",
         "-movflags", "+faststart",
         str(out_path),
     ]
     subprocess.run(ffmpeg_cmd, check=True)
-    # Clean raw PNG sequence to save disk space while keeping previews
     shutil.rmtree(frames_dir)
     print(f"Done: {out_path} ({out_path.stat().st_size / (1024*1024):.2f} MB)", flush=True)
 
@@ -126,5 +134,6 @@ if __name__ == "__main__":
     parser.add_argument("out", help="Relative output MP4 path")
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--preview-only", action="store_true")
+    parser.add_argument("--fast", action="store_true")
     args = parser.parse_args()
-    render_scene(args.scene, args.out, fps=args.fps, preview_only=args.preview_only)
+    render_scene(args.scene, args.out, fps=args.fps, preview_only=args.preview_only, fast=args.fast)

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 02 – BSNL Infrastructure Modules</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 50% 54%, rgba(245, 130, 32, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .header-wrap {
+      position: absolute;
+      top: 54px;
+      left: 72px;
+      right: 72px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .scene-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 54%;
+      will-change: transform;
+      z-index: 10;
+    }
+
+    .conn-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      pointer-events: none;
+    }
+
+    .center-hub {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    /* 2.5D Isometric-style Elevated Module Cards */
+    .mod-card {
+      position: absolute;
+      width: 370px;
+      padding: 24px 26px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      opacity: 0;
+      box-shadow:
+        0 24px 48px rgba(3, 8, 16, 0.62),
+        0 6px 0 rgba(245, 130, 32, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .mod-icon {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(245, 130, 32, 0.22), rgba(253, 187, 48, 0.08));
+      border: 1px solid rgba(245, 130, 32, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .mod-title {
+      font-family: var(--font-hindi-heading);
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--text-primary);
+      line-height: 1.22;
+    }
+
+    .mod-en {
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--bsnl-yellow);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="header-wrap" id="header-wrap" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--bsnl-orange); margin-bottom: 8px;">
+        CORE STRENGTHS · 2.5D INFRASTRUCTURE ECOSYSTEM
+      </div>
+      <h1 class="hindi-heading" style="font-size: 46px;">BSNL की चार मजबूत बुनियादें</h1>
+    </div>
+
+    <div class="scene-wrap" id="scene-wrap">
+      <!-- Thin Orange Connection Lines -->
+      <svg class="conn-svg" viewBox="0 0 1920 1080">
+        <defs>
+          <filter id="glow-line" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3" result="b" />
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Center (960, 583) to 4 modules -->
+        <path id="line-1" d="M 960 583 L 710 583 L 545 360" fill="none" stroke="#F58220" stroke-width="2.5" filter="url(#glow-line)" />
+        <path id="line-2" d="M 960 583 L 1210 583 L 1375 360" fill="none" stroke="#FDBB30" stroke-width="2.5" filter="url(#glow-line)" />
+        <path id="line-3" d="M 960 583 L 710 583 L 545 775" fill="none" stroke="#FDBB30" stroke-width="2.5" filter="url(#glow-line)" />
+        <path id="line-4" d="M 960 583 L 1210 583 L 1375 775" fill="none" stroke="#F58220" stroke-width="2.5" filter="url(#glow-line)" />
+      </svg>
+
+      <!-- Center BSNL Identity Card -->
+      <div class="center-hub" id="center-hub"></div>
+
+      <!-- 4 Connected Modules (Zero Invented Numerical Values) -->
+      <div class="doc-card mod-card" id="mod-1" style="left: 190px; top: 298px;">
+        <div class="mod-icon" id="ico-1"></div>
+        <div>
+          <div class="mod-title">टेलीकॉम इंफ्रास्ट्रक्चर</div>
+          <div class="mod-en">TELECOM INFRASTRUCTURE</div>
+        </div>
+      </div>
+
+      <div class="doc-card mod-card" id="mod-2" style="right: 190px; top: 298px;">
+        <div class="mod-icon" id="ico-2"></div>
+        <div>
+          <div class="mod-title">देशभर में नेटवर्क</div>
+          <div class="mod-en">NATIONWIDE NETWORK</div>
+        </div>
+      </div>
+
+      <div class="doc-card mod-card" id="mod-3" style="left: 190px; top: 712px;">
+        <div class="mod-icon" id="ico-3"></div>
+        <div>
+          <div class="mod-title">लाखों ग्राहक</div>
+          <div class="mod-en">CUSTOMER BASE</div>
+        </div>
+      </div>
+
+      <div class="doc-card mod-card" id="mod-4" style="right: 190px; top: 712px;">
+        <div class="mod-icon" id="ico-4"></div>
+        <div>
+          <div class="mod-title">सरकारी समर्थन</div>
+          <div class="mod-en">GOVERNMENT SUPPORT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">BSNL – राष्ट्रीय दूरसंचार संरचना के प्रमुख स्तंभ</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { bsnlIdentityBadge, ICONS } from '../components/icons.js';
+    import { seg, easeOutCubic, easeOutBack, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    document.getElementById('center-hub').innerHTML = bsnlIdentityBadge({ width: 280 });
+    document.getElementById('ico-1').innerHTML = ICONS.tower('#F58220', 40);
+    document.getElementById('ico-2').innerHTML = ICONS.network('#FDBB30', 40);
+    document.getElementById('ico-3').innerHTML = ICONS.users('#F58220', 40);
+    document.getElementById('ico-4').innerHTML = ICONS.govt('#FDBB30', 40);
+
+    const headerWrap = document.getElementById('header-wrap');
+    const sceneWrap = document.getElementById('scene-wrap');
+    const centerHub = document.getElementById('center-hub');
+
+    const modules = [
+      { card: document.getElementById('mod-1'), line: document.getElementById('line-1'), start: 1.9 },
+      { card: document.getElementById('mod-2'), line: document.getElementById('line-2'), start: 2.8 },
+      { card: document.getElementById('mod-3'), line: document.getElementById('line-3'), start: 3.7 },
+      { card: document.getElementById('mod-4'), line: document.getElementById('line-4'), start: 4.6 },
+    ];
+
+    modules.forEach((m) => {
+      m.len = m.line.getTotalLength();
+      m.line.style.strokeDasharray = m.len;
+      m.line.style.strokeDashoffset = m.len;
+    });
+
+    window.DURATION = 9.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      // Smooth camera push-in
+      const zoom = lerp(0.96, 1.05, easeInOutCubic(seg(t, 0.0, 9.0)));
+      sceneWrap.style.transform = `scale(${zoom.toFixed(4)})`;
+
+      applyReveal(headerWrap, seg(t, 0.2, 1.0), 16);
+
+      // Center hub appears first
+      const hp = easeOutBack(seg(t, 0.7, 1.5), 1.15);
+      centerHub.style.opacity = Math.min(1, seg(t, 0.7, 1.15)).toFixed(3);
+      centerHub.style.transform = `translate(-50%, -50%) scale(${lerp(0.84, 1.0, hp).toFixed(4)})`;
+
+      // Sequential modules + connecting lines
+      modules.forEach((m) => {
+        const lp = easeOutCubic(seg(t, m.start, m.start + 0.65));
+        m.line.style.strokeDashoffset = (m.len * (1 - lp)).toFixed(1);
+
+        const cp = easeOutCubic(seg(t, m.start + 0.25, m.start + 0.95));
+        m.card.style.opacity = cp.toFixed(3);
+        m.card.style.transform = `perspective(900px) translateY(${((1 - cp) * 20).toFixed(1)}px) rotateX(${((1 - cp) * 8).toFixed(2)}deg)`;
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

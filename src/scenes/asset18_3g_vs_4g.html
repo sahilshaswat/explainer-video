@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 18 – 3G vs 4G Technical Comparison</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background: #07111F;
+    }
+
+    .split-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pane-left {
+      position: relative;
+      background: linear-gradient(135deg, #17273C 0%, #0C1828 100%);
+      border-right: 1px solid rgba(72, 104, 138, 0.5);
+      padding: 155px 72px 115px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pane-right {
+      position: relative;
+      background:
+        radial-gradient(circle at 52% 50%, rgba(0, 212, 255, 0.16) 0%, transparent 60%),
+        linear-gradient(225deg, #0E2B4E 0%, #07111F 100%);
+      padding: 155px 72px 115px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header-bar {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 16;
+    }
+
+    .gen-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      border-radius: 12px;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 38px;
+    }
+
+    .badge-3g {
+      background: rgba(168, 179, 194, 0.14);
+      border: 1.5px solid rgba(168, 179, 194, 0.45);
+      color: #C2CDD9;
+    }
+
+    .badge-4g {
+      background: rgba(0, 212, 255, 0.16);
+      border: 1.5px solid #00D4FF;
+      color: #00D4FF;
+      box-shadow: 0 0 28px rgba(0, 212, 255, 0.25);
+    }
+
+    .activity-box {
+      padding: 28px;
+      border-radius: 16px;
+      background: rgba(16, 30, 48, 0.88);
+      border: 1px solid rgba(72, 104, 138, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid" style="z-index: 6; opacity: 0.42;"></div>
+
+    <div class="header-bar" id="header-bar" style="opacity: 0;">
+      <div class="en-kicker" style="color: var(--jio-cyan); margin-bottom: 6px;">
+        NETWORK GENERATION GAP · TECHNICAL COMPARISON
+      </div>
+      <h1 class="hindi-heading" style="font-size: 44px;">3G बनाम 4G नेटवर्क अनुभव</h1>
+    </div>
+
+    <div class="split-grid">
+      <!-- LEFT: 3G Slower Browsing -->
+      <div class="pane-left">
+        <div style="text-align: center;" id="l-top">
+          <div class="gen-badge badge-3g">3G</div>
+          <div class="hindi-sub" style="margin-top: 10px; font-size: 20px;">सीमित डेटा प्रवाह · बेसिक ब्राउज़िंग</div>
+        </div>
+
+        <div class="activity-box" id="l-mid">
+          <svg viewBox="0 0 700 260" width="100%" height="260">
+            <!-- Upright Tower to Basic Browser -->
+            <path d="M90 84 L68 190 H112 Z M78 145 H102 M83 118 H97" fill="none" stroke="#A8B3C2" stroke-width="2.4" stroke-linejoin="round" />
+            <circle cx="90" cy="80" r="5.5" fill="#A8B3C2" />
+            <line x1="120" y1="140" x2="430" y2="140" stroke="#3E5773" stroke-width="4" stroke-dasharray="8 8" />
+            <g id="slow-dots"></g>
+            <!-- Basic Web Page Card -->
+            <rect x="450" y="65" width="190" height="145" rx="10" fill="#101E30" stroke="#687F99" stroke-width="2" />
+            <rect x="468" y="85" width="154" height="14" rx="3" fill="#2A405A" />
+            <rect x="468" y="114" width="110" height="10" rx="3" fill="#25374B" />
+            <rect x="468" y="134" width="135" height="10" rx="3" fill="#25374B" />
+            <text x="545" y="185" text-anchor="middle" fill="#A8B3C2" font-family="Inter, sans-serif" font-weight="600" font-size="13">BASIC BROWSING</text>
+          </svg>
+        </div>
+
+        <div class="hindi-sub" style="text-align: center; font-size: 18px;" id="l-bot">
+          धीमी लोडिंग और कम नेटवर्क सक्रियता
+        </div>
+      </div>
+
+      <!-- RIGHT: 4G Fast Streaming -->
+      <div class="pane-right">
+        <div style="text-align: center;" id="r-top">
+          <div class="gen-badge badge-4g">4G</div>
+          <div class="hindi-sub" style="margin-top: 10px; font-size: 20px; color: #D4E6F8;">तेज़ डेटा प्रवाह · वीडियो स्ट्रीमिंग</div>
+        </div>
+
+        <div class="activity-box" id="r-mid" style="border-color: rgba(0, 212, 255, 0.55); box-shadow: 0 0 32px rgba(0, 212, 255, 0.14);">
+          <svg viewBox="0 0 700 260" width="100%" height="260">
+            <!-- Upright Active 4G Tower to Video Player -->
+            <path d="M90 84 L68 190 H112 Z M78 145 H102 M83 118 H97" fill="none" stroke="#00D4FF" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="90" cy="80" r="6.5" fill="#00D4FF" />
+            <line x1="120" y1="115" x2="430" y2="115" stroke="#0066CC" stroke-width="3" />
+            <line x1="120" y1="140" x2="430" y2="140" stroke="#00D4FF" stroke-width="3.5" />
+            <line x1="120" y1="165" x2="430" y2="165" stroke="#0066CC" stroke-width="3" />
+            <g id="fast-dots"></g>
+            <!-- Video Streaming Screen -->
+            <rect x="450" y="65" width="190" height="145" rx="12" fill="#081D38" stroke="#00D4FF" stroke-width="2.4" />
+            <circle cx="545" cy="126" r="24" fill="#0066CC" fill-opacity="0.45" stroke="#00D4FF" stroke-width="2" />
+            <path d="M538 116 L557 126 L538 136 Z" fill="#F5F7FA" />
+            <text x="545" y="185" text-anchor="middle" fill="#00D4FF" font-family="Inter, sans-serif" font-weight="700" font-size="13">VIDEO STREAMING</text>
+          </svg>
+        </div>
+
+        <div class="hindi-sub" style="text-align: center; font-size: 18px; color: #00D4FF;" id="r-bot">
+          मल्टी-चैनल हाई-स्पीड कनेक्टिविटी
+        </div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">प्रतीकात्मक तकनीकी अंतर — बिना किसी अनुमानित स्पीड दावे के</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { seg, lerp, applyReveal } from '../components/easing.js';
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const slowG = document.getElementById('slow-dots');
+    const fastG = document.getElementById('fast-dots');
+
+    const slowDots = [0, 0.5].map((off) => {
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('r', '5');
+      c.setAttribute('fill', '#A8B3C2');
+      slowG.appendChild(c);
+      return { c, off };
+    });
+
+    const fastDots = [];
+    [115, 140, 165].forEach((y, row) => {
+      for (let k = 0; k < 4; k++) {
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('r', row === 1 ? '5.5' : '4.2');
+        c.setAttribute('fill', row === 1 ? '#00D4FF' : '#70C4FF');
+        fastG.appendChild(c);
+        fastDots.push({ c, y, off: k / 4 + row * 0.12 });
+      }
+    });
+
+    const headerBar = document.getElementById('header-bar');
+    const els = ['l-top', 'l-mid', 'l-bot', 'r-top', 'r-mid', 'r-bot'].map((id) => document.getElementById(id));
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      applyReveal(headerBar, seg(t, 0.2, 0.9), 14);
+      els.forEach((el, i) => applyReveal(el, seg(t, 0.7 + (i % 3) * 0.5 + Math.floor(i / 3) * 1.1, 1.5 + (i % 3) * 0.5 + Math.floor(i / 3) * 1.1), 16));
+
+      slowDots.forEach((d) => {
+        const u = (t * 0.22 + d.off) % 1.0;
+        d.c.setAttribute('cx', lerp(125, 425, u).toFixed(1));
+        d.c.setAttribute('cy', '140');
+        d.c.setAttribute('opacity', (Math.sin(Math.PI * u) * 0.85).toFixed(2));
+      });
+
+      fastDots.forEach((d) => {
+        const u = (t * 0.95 + d.off) % 1.0;
+        d.c.setAttribute('cx', lerp(125, 425, u).toFixed(1));
+        d.c.setAttribute('cy', d.y);
+        d.c.setAttribute('opacity', (Math.sin(Math.PI * u) * 0.95).toFixed(2));
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>

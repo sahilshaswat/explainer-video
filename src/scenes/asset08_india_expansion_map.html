@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASSET 08 – India Network Expansion Map</title>
+  <link rel="stylesheet" href="../theme/tokens.css" />
+  <style>
+    .stage {
+      background:
+        radial-gradient(circle at 60% 50%, rgba(245, 130, 32, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, #192E49 0%, #101E30 55%, #07111F 100%);
+    }
+
+    .cam-wrap {
+      position: absolute;
+      inset: 0;
+      transform-origin: 58% 50%;
+    }
+
+    .map-box {
+      position: absolute;
+      right: 120px;
+      top: 50%;
+      width: 790px;
+      height: 869px;
+      transform: translateY(-50%);
+      z-index: 6;
+    }
+
+    .text-col {
+      position: absolute;
+      left: 84px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 760px;
+      z-index: 14;
+    }
+
+    .main-title {
+      font-size: 64px;
+      line-height: 1.18;
+      margin-bottom: 18px;
+      opacity: 0;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .r-pill {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(22, 38, 58, 0.90);
+      border: 1px solid rgba(245, 130, 32, 0.45);
+      font-family: var(--font-hindi-body);
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--text-primary);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="bg-grid"></div>
+
+    <div class="cam-wrap" id="cam-wrap">
+      <div class="map-box">
+        <svg viewBox="0 0 800 880" width="100%" height="100%" style="overflow: visible;">
+          <defs>
+            <filter id="node-glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g id="india-states"></g>
+          <g id="expand-rings"></g>
+          <g id="expand-lines"></g>
+          <g id="expand-nodes"></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="text-col">
+      <div class="en-kicker" id="kicker" style="color: var(--bsnl-orange); margin-bottom: 14px; opacity: 0;">
+        PAN-INDIA EXPANSION · URBAN TO REMOTE REGIONS
+      </div>
+      <h1 class="hindi-heading main-title" id="main-title">देश के दूर-दराज<br/>इलाकों तक पहुंच</h1>
+      <p class="hindi-sub" id="sub-txt" style="font-size: 22px; opacity: 0;">
+        महानगरों से लेकर छोटे कस्बों, पहाड़ी राज्यों और सीमांत ग्रामीण क्षेत्रों तक नेटवर्क विस्तार
+      </p>
+      <div class="region-pills">
+        <div class="r-pill" id="rp1">महानगर एवं प्रमुख शहर</div>
+        <div class="r-pill" id="rp2">छोटे शहर व कस्बे</div>
+        <div class="r-pill" id="rp3">पहाड़ी व ग्रामीण क्षेत्र</div>
+      </div>
+    </div>
+
+    <div class="vignette"></div>
+
+    <div class="source-footer">
+      <div class="source-text">अखिल भारतीय टेलीकॉम नेटवर्क विस्तार</div>
+      <div class="brand-tag">TRENDING <span>GYAN11</span> · BSNL DOCUMENTARY</div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { INDIA_STATES, INDIA_CITIES } from '../components/indiaMapData.js';
+    import { seg, easeOutCubic, easeOutQuint, easeInOutCubic, lerp, applyReveal } from '../components/easing.js';
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const statesG = document.getElementById('india-states');
+    const ringsG = document.getElementById('expand-rings');
+    const linesG = document.getElementById('expand-lines');
+    const nodesG = document.getElementById('expand-nodes');
+
+    // Muted slate blue India map
+    INDIA_STATES.forEach((st) => {
+      const p = document.createElementNS(ns, 'path');
+      p.setAttribute('d', st.d);
+      p.setAttribute('fill', '#233B59');
+      p.setAttribute('stroke', '#3C5E86');
+      p.setAttribute('stroke-width', '1.15');
+      p.setAttribute('stroke-linejoin', 'round');
+      statesG.appendChild(p);
+    });
+
+    const majorHubs = ['Delhi', 'Mumbai', 'Kolkata', 'Chennai', 'Bengaluru', 'Hyderabad'];
+    const regionalLinks = [
+      ['Delhi', 'Jaipur'], ['Delhi', 'Chandigarh'], ['Delhi', 'Srinagar'], ['Srinagar', 'Leh'],
+      ['Delhi', 'Lucknow'], ['Lucknow', 'Patna'], ['Patna', 'Ranchi'], ['Patna', 'Guwahati'],
+      ['Kolkata', 'Guwahati'], ['Kolkata', 'Bhubaneswar'], ['Mumbai', 'Pune'], ['Mumbai', 'Ahmedabad'],
+      ['Ahmedabad', 'Jaipur'], ['Mumbai', 'Nagpur'], ['Nagpur', 'Bhopal'], ['Bhopal', 'Delhi'],
+      ['Nagpur', 'Hyderabad'], ['Hyderabad', 'Bhubaneswar'], ['Hyderabad', 'Bengaluru'],
+      ['Hyderabad', 'Chennai'], ['Bengaluru', 'Chennai'], ['Bengaluru', 'Kochi']
+    ];
+
+    const linkItems = regionalLinks.map(([a, b], i) => {
+      const ca = INDIA_CITIES[a];
+      const cb = INDIA_CITIES[b];
+      const ln = document.createElementNS(ns, 'line');
+      ln.setAttribute('x1', ca.x); ln.setAttribute('y1', ca.y);
+      ln.setAttribute('x2', cb.x); ln.setAttribute('y2', cb.y);
+      ln.setAttribute('stroke', '#F58220');
+      ln.setAttribute('stroke-width', '2.0');
+      ln.setAttribute('stroke-linecap', 'round');
+      const len = Math.hypot(cb.x - ca.x, cb.y - ca.y);
+      ln.style.strokeDasharray = len;
+      ln.style.strokeDashoffset = len;
+      linesG.appendChild(ln);
+      return { ln, len, delay: 2.2 + i * 0.22 };
+    });
+
+    const allCities = Object.keys(INDIA_CITIES);
+    const nodeItems = allCities.map((city, i) => {
+      const c = INDIA_CITIES[city];
+      const isMajor = majorHubs.includes(city);
+      const delay = isMajor ? 1.2 + majorHubs.indexOf(city) * 0.16 : 3.2 + (i % 10) * 0.35;
+
+      const ring = document.createElementNS(ns, 'circle');
+      ring.setAttribute('cx', c.x); ring.setAttribute('cy', c.y);
+      ring.setAttribute('r', '4');
+      ring.setAttribute('fill', 'none');
+      ring.setAttribute('stroke', '#FDBB30');
+      ring.setAttribute('stroke-width', '1.5');
+      ring.setAttribute('opacity', '0');
+      ringsG.appendChild(ring);
+
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', c.x); dot.setAttribute('cy', c.y);
+      dot.setAttribute('r', isMajor ? '6.5' : '4.2');
+      dot.setAttribute('fill', isMajor ? '#F58220' : '#FDBB30');
+      dot.setAttribute('stroke', '#07111F');
+      dot.setAttribute('stroke-width', '1.5');
+      dot.setAttribute('opacity', '0');
+      dot.setAttribute('filter', 'url(#node-glow)');
+      nodesG.appendChild(dot);
+
+      return { dot, ring, delay, isMajor };
+    });
+
+    const camWrap = document.getElementById('cam-wrap');
+    const kicker = document.getElementById('kicker');
+    const mainTitle = document.getElementById('main-title');
+    const subTxt = document.getElementById('sub-txt');
+    const pills = ['rp1', 'rp2', 'rp3'].map((id) => document.getElementById(id));
+
+    window.DURATION = 12.0;
+
+    window.renderAtTime = function renderAtTime(t) {
+      const zoom = lerp(0.97, 1.05, easeInOutCubic(seg(t, 0.0, 12.0)));
+      camWrap.style.transform = `scale(${zoom.toFixed(4)})`;
+
+      statesG.setAttribute('opacity', easeOutCubic(seg(t, 0.2, 1.2)).toFixed(3));
+      applyReveal(kicker, seg(t, 0.4, 1.1), 14);
+      applyReveal(mainTitle, seg(t, 0.7, 1.6), 24);
+      applyReveal(subTxt, seg(t, 1.5, 2.4), 16);
+
+      pills.forEach((p, idx) => applyReveal(p, seg(t, 3.0 + idx * 0.9, 3.8 + idx * 0.9), 14));
+
+      nodeItems.forEach((n) => {
+        const np = easeOutCubic(seg(t, n.delay, n.delay + 0.5));
+        n.dot.setAttribute('opacity', np.toFixed(3));
+        const rp = seg(t, n.delay, n.delay + 1.4);
+        n.ring.setAttribute('r', lerp(4, n.isMajor ? 28 : 18, easeOutCubic(rp)).toFixed(1));
+        n.ring.setAttribute('opacity', (Math.sin(Math.PI * rp) * 0.75).toFixed(3));
+      });
+
+      linkItems.forEach((lk) => {
+        const lp = easeOutQuint(seg(t, lk.delay, lk.delay + 0.9));
+        lk.ln.style.strokeDashoffset = (lk.len * (1 - lp)).toFixed(1);
+      });
+    };
+
+    window.renderAtTime(0);
+  </script>
+</body>
+</html>
